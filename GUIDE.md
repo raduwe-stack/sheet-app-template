@@ -1,4 +1,4 @@
-# Installation Guide (Version 1.0)
+# Installation Guide (Version 1.1)
 
 This guide is for everyone. No coding needed. Use a **computer** with Chrome for the installation. Afterwards the app works on any phone.
 
@@ -57,7 +57,7 @@ A new spreadsheet called **Library** is now in your Google Drive.
 1. Click **Deploy** at the top right, then **New deployment**.
 2. Click the gear icon beside **Select type** and choose **Web app**.
 3. Fill in:
-   - **Description:** `Version 1.0`
+   - **Description:** `Version 1.1`
    - **Execute as:** **Me**
    - **Who has access:** **Anyone**
 4. Click **Deploy** and copy the **Web app URL** that ends with `/exec`. **This link is your app.**
@@ -92,6 +92,15 @@ Under **More > Settings > New devices** you can choose what happens first:
 Open **More > Settings** on a master device: app name, business name, logo, theme, currency, loan period, fine per day, and books per member. Changes work right away.
 
 **Logo:** upload a PNG or JPG to Google Drive, open it, copy its link, and paste it into **Logo**. It is printed on PDF reports.
+
+## Movement and 3D effects
+
+Open **More > Effects**. The choice is kept on each device.
+
+- **Automatic**: Medium on a phone, Full on a laptop
+- **Off**: no movement at all
+- **Medium**: the cat, the shelf and smooth pages
+- **Full**: everything, including 3D books. Choose Medium if an older phone feels slow
 
 ## Change tables and fields
 

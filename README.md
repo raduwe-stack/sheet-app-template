@@ -1,4 +1,4 @@
-# Sheet App Template (Version 1.0)
+# Sheet App Template (Version 1.1)
 
 **Turn a Google Sheet into a polished app for your small business. No server, no monthly fee, no coding.**
 
@@ -9,6 +9,9 @@ The first ready-made package is **Library**: books, members, loans, due dates an
 ## What you get
 
 - **A real app feel**: phone and laptop layouts, light and dark mode, three color themes
+- **A library cat** that wakes up, leaps into the app, and tells you when a loan is late
+- **A living bookshelf** on the home page: late books stick out, and in full effects every book turns in 3D
+- **Swipe to return** a loan, with Undo
 - **Your own fields, without code**: add tables and fields in the spreadsheet, tap *Apply changes*, done
 - **Safe access without passwords**: the first device becomes the master and approves, limits or blocks the others
 - **History**: every change, with the time and the device

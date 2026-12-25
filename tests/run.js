@@ -1,4 +1,4 @@
-// Version 1.0 - run with: node tests/run.js
+// Version 1.1 - run with: node tests/run.js
 const fs = require('fs'), path = require('path'), vm = require('vm'), assert = require('assert'), dir = path.join(__dirname, '../apps-script');
 const ORDER = ['Access', 'Config', 'Core', 'LoanFlow', 'Package_Library', 'Reports', 'Text'];
 function app() {
