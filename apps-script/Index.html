@@ -88,7 +88,69 @@ main .row[data-r]:hover b{text-decoration:underline}
 .reg{flex-direction:row}.scene{height:100vh;flex:1.4}.pane{flex:1;margin:0;border-radius:0;align-content:center;padding:40px}
 }
 .wide{display:grid;gap:14px}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---------- effects: body[data-fx] 0 = off, 1 = medium, 2 = full (3D) ---------- */
+[data-fx="0"] *,[data-fx="0"] *::before,[data-fx="0"] *::after{animation:none!important;transition:none!important}
+:root{--cat:#3B2C24;--cat2:#E9D3BE;--eye:#F6C94A}[data-t=Walnut]{--cat:#E39B4E;--cat2:#FBEAD2;--eye:#4F8A5B}[data-t=Ink]{--cat:#EFA23F;--cat2:#FFF1D8;--eye:#4F8A5B}
+.cat .k,.scene .k,.leap .k{fill:var(--cat)}.k2{fill:var(--cat2)}.ks{stroke:var(--cat);fill:none;stroke-linecap:round;stroke-linejoin:round}.ey{fill:var(--eye)}
+header h1,header p{padding-right:84px}
+header .cat{position:absolute;right:16px;bottom:18px;width:68px;height:72px;min-height:0;border-radius:18px;background:none;display:block;z-index:3;overflow:visible}.cat svg{width:100%;height:100%;overflow:visible;display:block}
+.cat .shut,.cat .joy,.cat .zz,.cat .mark{display:none}.cat.sleep .open,.cat.happy .open{display:none}.cat.sleep .shut,.cat.sleep .zz,.cat.happy .joy,.cat.alert .mark{display:block}
+.cat .tl{transform-box:fill-box;transform-origin:0 100%;animation:tail 3s ease-in-out infinite}.cat .bo{transform-box:fill-box;transform-origin:50% 100%;animation:br 3.2s ease-in-out infinite}
+.cat .he{transform-box:fill-box;transform-origin:50% 90%;animation:look 9s ease-in-out infinite}.cat .open{transform-box:fill-box;transform-origin:50% 50%;animation:blink 5s infinite}
+@keyframes look{0%,40%,100%{transform:none}46%,58%{transform:rotate(-9deg)}64%,76%{transform:rotate(7deg)}82%{transform:none}}@keyframes blink{0%,94%,100%{transform:none}97%{transform:scaleY(.08)}}
+.cat.happy{animation:hop .5s 2}@keyframes hop{40%{transform:translateY(-14px) scale(.96,1.05)}80%{transform:scale(1.07,.93)}}.cat.alert .mark{transform-box:fill-box;transform-origin:50% 100%;animation:hop 1.1s infinite}
+.cat .zz text{animation:zz 3s infinite;opacity:0}.cat .zz text+text{animation-delay:1.4s}@keyframes zz{20%{opacity:1}80%,100%{opacity:0;transform:translate(8px,-14px)}}
+.cat.land{animation:land .45s cubic-bezier(.3,1.4,.5,1)}@keyframes land{0%{transform:scale(1.18,.72)}55%{transform:scale(.94,1.08)}}.cat.hopin{animation:hopin .7s both}@keyframes hopin{0%{transform:translate(20px,-120px) rotate(20deg)}62%{transform:none}76%{transform:scale(1.15,.76)}90%{transform:scale(.96,1.05)}}
+.say{position:absolute;right:18px;top:calc(100% - 8px);z-index:6;background:#2A1D15;color:#fff;border-radius:14px;padding:9px 14px;font-size:14px;max-width:250px;animation:pp .25s;transform-origin:85% 0}.say::before{content:'';position:absolute;right:24px;top:-7px;border:7px solid transparent;border-top:0;border-bottom-color:#2A1D15}
+/* the cat on the opening picture wakes up */
+.scene .st1,.scene .eo{display:none}.scene.awake .es{display:none}.scene.awake .eo{display:block;transform-box:fill-box;transform-origin:50% 50%;animation:eopen .5s both}.scene.stretch .st0{display:none}.scene.stretch .st1{display:block;transform-box:fill-box;transform-origin:50% 100%;animation:strc 1.3s ease-in-out infinite}.scene.gone .sc{visibility:hidden}
+@keyframes eopen{0%{transform:scaleY(.05)}45%{transform:scaleY(.6)}60%{transform:scaleY(.25)}100%{transform:none}}@keyframes strc{50%{transform:scale(1.05,.95)}}
+.veil{position:fixed;inset:0;z-index:70;background:var(--b)}.veil .reg{height:100%}.leap{position:fixed;left:0;top:0;z-index:80;pointer-events:none}.leap svg{width:100%;height:100%;overflow:visible;display:block}
+.mote{fill:#FFE9A8;animation:mote 7s linear infinite;opacity:0}body:not([data-fx="2"]) .mote{display:none}@keyframes mote{20%{opacity:.9}80%{opacity:.5}100%{opacity:0;transform:translate(-24px,-90px)}}
+.scene .px{transition:transform .35s ease-out}
+/* pages glide in, cards follow each other */
+main{animation:none}main.an{animation:glide .32s cubic-bezier(.2,.8,.2,1)}@keyframes glide{from{transform:translateX(var(--dx,24px));opacity:.2}}
+main.an>*{animation:up .42s both}main.an>*:nth-child(2){animation-delay:.06s}main.an>*:nth-child(3){animation-delay:.12s}main.an>*:nth-child(4){animation-delay:.18s}main.an>*:nth-child(5){animation-delay:.24s}
+main.an #list>*:nth-child(-n+9),main.an .li>.row{animation:up .38s both}main.an #list>*:nth-child(2),main.an .li>.row:nth-child(2){animation-delay:.05s}main.an #list>*:nth-child(3),main.an .li>.row:nth-child(3){animation-delay:.1s}main.an #list>*:nth-child(4),main.an .li>.row:nth-child(4){animation-delay:.15s}main.an #list>*:nth-child(5),main.an .li>.row:nth-child(5){animation-delay:.2s}main.an #list>*:nth-child(6),main.an .li>.row:nth-child(6){animation-delay:.25s}main.an #list>*:nth-child(n+7){animation-delay:.3s}
+nav .ind{position:absolute;top:0;left:4px;width:calc((100% - 8px)/5);height:4px;pointer-events:none;transition:transform .32s cubic-bezier(.3,1.3,.5,1)}nav .ind::after{content:'';display:block;width:34px;height:4px;border-radius:0 0 5px 5px;background:var(--h);margin:auto}
+.st .card{transition:transform .15s}.st .card:active{transform:scale(.96)}nav button:active svg{transform:scale(.85)}nav svg{transition:transform .15s}
+/* the shelf on Home */
+.shelf{background:var(--wall);border:1px solid var(--ln);border-radius:20px;overflow:hidden;position:relative}.shelf .cap{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px 0}.shelf .cap h2{font-size:19px;margin:0}
+.books{display:flex;align-items:flex-end;gap:3px;overflow-x:auto;overflow-y:hidden;padding:34px 16px 0;height:212px;scrollbar-width:none}
+.spn{flex:none;position:relative;cursor:pointer;width:var(--w);height:var(--hh);padding:0;min-height:0;border-radius:3px 3px 1px 1px;background:var(--bg);color:var(--fg);transition:transform .28s cubic-bezier(.3,1.3,.5,1);transform-origin:50% 100%}
+.spn .tt{position:absolute;inset:16px 0 22px;writing-mode:vertical-rl;transform:rotate(180deg);font:600 12.5px/var(--w) Literata,Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}.spn::before,.spn::after{content:'';position:absolute;left:0;right:0;height:3px;background:currentColor;opacity:.4}.spn::before{top:9px}.spn::after{bottom:12px}
+.spn:active{transform:translateY(-10px)}.an .spn{animation:drop .45s calc(var(--n)*.035s) cubic-bezier(.2,.9,.3,1.2) both}
+.spn.late{transform:translateY(-15px) rotate(-3deg);margin-inline:5px;box-shadow:0 10px 0 -2px rgba(0,0,0,.14)}.an .spn.late{animation:out .5s calc(.5s + var(--n)*.08s) both}@keyframes out{from{transform:none}60%{transform:translateY(-22px) rotate(4deg)}}
+.spn .rib{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:var(--dot);color:#fff;border-radius:8px;padding:1px 6px;font:700 12px/18px system-ui,sans-serif;white-space:nowrap}
+.spn.gone{background:none;color:var(--mu);border:2px dashed currentColor;border-bottom:0;opacity:.75}.spn.gone::before,.spn.gone::after{display:none}
+.plank{height:12px;background:var(--m);box-shadow:0 5px 0 rgba(0,0,0,.14);position:relative}.shelf .cap2{padding:12px 16px;font-size:13px;color:var(--ink)}
+.side{display:none}
+/* covers */
+.cv{position:relative;overflow:hidden}.cv svg{position:absolute;inset:0;width:100%;height:100%}.cv span{position:relative;background:var(--bg);border-radius:50%;width:26px;height:26px;display:grid;place-items:center}
+.big{width:96px;height:136px;border-radius:4px 9px 9px 4px;position:relative;flex:none;overflow:hidden;background:var(--bg);color:var(--fg);box-shadow:inset 9px 0 0 rgba(0,0,0,.18);padding:14px 6px 9px 16px;font:700 12px/1.25 Literata,Georgia,serif;display:flex;align-items:flex-end}.big svg{position:absolute;inset:0;width:100%;height:100%}.big b{position:relative;background:var(--bg);padding:2px 3px;margin:-2px -3px;overflow-wrap:anywhere}
+.b3{perspective:700px;flex:none}.b3 .in{position:relative;transform-style:preserve-3d;transition:transform .2s ease-out}.b3 .pg{display:none}
+/* return and lend: a book moves in or out of a small shelf */
+.done{pointer-events:none;background:rgba(20,10,4,.28)}.ms{position:relative;width:210px;height:112px;overflow:visible}.ms i{position:absolute;bottom:10px;border-radius:2px;background:var(--bg)}.ms .pl{left:-6px;right:-6px;bottom:0;height:10px;background:var(--m);border-radius:4px}
+.ms .in{animation:bin .85s .1s cubic-bezier(.3,.7,.3,1) both}.ms .ot{animation:bin .85s .15s reverse cubic-bezier(.5,0,.7,.3) both}@keyframes bin{0%{transform:translate(120px,-190px) rotate(70deg) scale(1.5);opacity:0}25%{opacity:1}68%{transform:translate(0,-34px) rotate(-5deg)}86%{transform:translate(0,3px)}100%{transform:none}}
+.ms .nl{animation:nud .3s .78s}.ms .nr{animation:nud .3s .78s reverse}@keyframes nud{50%{transform:translateX(-3px) rotate(-2deg)}}
+.ms u{position:absolute;left:50%;top:50%;width:8px;height:8px;border-radius:50%;background:var(--a);animation:spark .7s .8s both}body:not([data-fx="2"]) .ms u{display:none}@keyframes spark{from{opacity:1;transform:none}to{opacity:0;transform:rotate(var(--g)) translateX(95px) scale(.3)}}
+/* swipe a loan to return it */
+.sw{position:relative;overflow:hidden;border-top:1px solid var(--ln)}.sw:first-child{border-top:0}.sw .row{border:0!important;background:var(--c);position:relative;touch-action:pan-y;transition:transform .22s}.sw.dg .row{transition:none}.sw .un{position:absolute;inset:4px 0;border-radius:12px;background:var(--okb);color:var(--ok);font-weight:700;display:flex;align-items:center;gap:8px;padding:0 16px;visibility:hidden}.sw.dg .un,.sw.ok .un{visibility:visible}.sw.ok .un{background:var(--ok);color:var(--c)}
+.li.g .sw{border-top:0;border-bottom:1px solid var(--ln)}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;width:100%;padding:10px 0;border-top:1px solid var(--ln)}.opt:first-of-type{border-top:0}.opt .o{width:22px;height:22px;border-radius:50%;border:2px solid var(--mu);flex:none}.opt[aria-pressed=true] .o{border:7px solid var(--h)}.opt b{display:block}
+@media(min-width:960px){header .cat{right:150px;bottom:17px;width:80px;height:84px}header h1,header p{padding-right:130px}.say{right:156px}.books{height:246px;padding-top:62px;gap:4px}.spn{--w:44px!important}main.an{--dx:0px}}
+/* full: 3D */
+[data-fx="2"] .books{padding-inline:20px 110px}
+/* no opacity in this one: animating opacity would flatten the 3D book */
+[data-fx="2"] .an .spn:not(.late){animation:fall .5s calc(var(--n)*.035s) cubic-bezier(.2,.9,.3,1.2) backwards}[data-fx="2"] .an .spn.late{animation-fill-mode:backwards}@keyframes fall{from{transform:translateY(-230px)}}
+[data-fx="2"] .spn:not(.gone){transform-style:preserve-3d}[data-fx="2"] .spn:not(.gone) .side{display:flex;align-items:flex-end;position:absolute;left:calc(100% - 1px);top:0;bottom:0;width:98px;background:var(--bg);color:var(--fg);transform:rotateY(90deg);transform-origin:0 50%;padding:12px;font:700 14px/1.2 Literata,Georgia,serif;text-align:left;border-radius:0 5px 5px 0;filter:brightness(.88);opacity:0;transition:opacity .12s;overflow:hidden}.side b{position:relative;background:var(--bg);padding:2px 4px}.side svg{position:absolute;inset:0;width:100%;height:100%}
+@media(hover:hover){[data-fx="2"] .spn:not(.gone):hover,[data-fx="2"] .spn:not(.gone):focus-visible{transform:perspective(900px) translateY(-20px) translateZ(70px) rotateY(-46deg);z-index:5}[data-fx="2"] .spn:hover .side,[data-fx="2"] .spn:focus-visible .side{opacity:1!important}[data-fx="1"] .spn:hover{transform:translateY(-10px)}}
+[data-fx="2"] .spn.show{transform:perspective(900px) translateY(-20px) translateZ(70px) rotateY(-46deg)!important;z-index:5}[data-fx="2"] .spn.show .side{opacity:1!important}
+[data-fx="2"] .st{perspective:900px}[data-fx="2"] .st .card{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .18s ease-out}
+[data-fx="2"] .b3 .in{transform:rotateX(var(--rx,2deg)) rotateY(var(--ry,-26deg));animation:turn .9s cubic-bezier(.2,.8,.2,1)}@keyframes turn{from{transform:rotateY(-190deg) scale(.7)}}
+[data-fx="2"] .b3 .pg{display:block;position:absolute;left:calc(100% - 2px);top:3px;bottom:3px;width:20px;background:repeating-linear-gradient(90deg,#FBF3E2 0 2px,#E6D8BE 2px 3px);transform:rotateY(90deg);transform-origin:0 50%}
+[data-fx="2"] .ms{perspective:600px}[data-fx="2"] .ms .in{animation-name:bin3}[data-fx="2"] .ms .ot{animation-name:bin3}@keyframes bin3{0%{transform:translate3d(130px,-200px,220px) rotateY(260deg) rotate(40deg);opacity:0}25%{opacity:1}68%{transform:translate3d(0,-36px,40px) rotateY(20deg)}86%{transform:translateY(3px)}100%{transform:none}}
 </style></head><body>
 <div id="app"></div>
 <script>const BOOT = <?!= BOOT ?>;</script>
@@ -99,10 +161,12 @@ function tr(k, ...a) { return String(TEXT[k] || k).replace(/\{(\d)\}/g, (m, i) =
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], app = $('#app');
 const esc = s => String(s === undefined || s === null ? '' : s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'), T = (...a) => esc(tr(...a));
 const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } } };
-const quiet = matchMedia('(prefers-reduced-motion:reduce)').matches;
+// effects: chosen per device. Automatic = Medium on phones, Full on laptops, Off when the device asks for less motion
+const FX = { get pick() { return store.get('sat_fx') || 'Auto'; }, get level() { const p = this.pick; return p === 'Off' ? 0 : p === 'Medium' ? 1 : p === 'Full' ? 2 : matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : innerWidth >= 960 && matchMedia('(hover:hover)').matches ? 2 : 1; }, set() { document.body.dataset.fx = this.level; } };
+const wait = ms => new Promise(ok => setTimeout(ok, ms));
 
 // ---------- icons ----------
-const ICON = { home: '<path d="M3 11l9-8 9 8M5 10v10h14V10"/>', book: '<path d="M4 5a2 2 0 012-2h14v15H6a2 2 0 00-2 2zM4 20a2 2 0 002 1h14v-3"/>', plus: '<path d="M12 5v14M5 12h14"/>', loan: '<path d="M4 8h13l-3-4M20 16H7l3 4"/>', more: '<path d="M4 6h16M4 12h16M4 18h16"/>', back: '<path d="M15 5l-7 7 7 7"/>', refresh: '<path d="M20 11a8 8 0 10-2.300 5.700M20 4v7h-7"/>',
+const ICON = { star: '<path d="M12 3l2.600 6.400L21 12l-6.400 2.600L12 21l-2.600-6.400L3 12l6.400-2.600z"/>', home: '<path d="M3 11l9-8 9 8M5 10v10h14V10"/>', book: '<path d="M4 5a2 2 0 012-2h14v15H6a2 2 0 00-2 2zM4 20a2 2 0 002 1h14v-3"/>', plus: '<path d="M12 5v14M5 12h14"/>', loan: '<path d="M4 8h13l-3-4M20 16H7l3 4"/>', more: '<path d="M4 6h16M4 12h16M4 18h16"/>', back: '<path d="M15 5l-7 7 7 7"/>', refresh: '<path d="M20 11a8 8 0 10-2.300 5.700M20 4v7h-7"/>',
   moon: '<path d="M20 14A8 8 0 1110 4a6.500 6.500 0 0010 10z"/>', sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500L19 19M5 19l1.500-1.500M17.500 6.500L19 5"/>', users: '<circle cx="9" cy="8" r="3.500"/><path d="M2 20c0-3.500 3-5.500 7-5.500s7 2 7 5.500M16 4.500a3.500 3.500 0 010 7M22 20c0-2.600-1.700-4.400-4.200-5"/>',
   chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', phone: '<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/>', gear: '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>', info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.500v.5"/>',
   box: '<path d="M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/>', tag: '<path d="M3 3h9l9 9-9 9-9-9z"/><circle cx="7.500" cy="7.500" r="1"/>', list: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>', tool: '<path d="M14 6a4 4 0 005 5l-9 9a3 3 0 01-4-4l9-9"/><path d="M15 3l-1 3"/>', cart: '<path d="M2 3h3l3 12h10l3-8H6"/><circle cx="9" cy="20" r="1.500"/><circle cx="17" cy="20" r="1.500"/>', money: '<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.500"/>', calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>', note: '<path d="M5 3h10l4 4v14H5zM8 11h8M8 15h6"/>', truck: '<path d="M1 6h13v10H1zM14 9h4l3 3v4h-7"/><circle cx="5.500" cy="17.500" r="2"/><circle cx="17.500" cy="17.500" r="2"/>', file: '<path d="M4 4h16v5H4zM6 9v11h12V9M10 13h4"/>' };
@@ -113,8 +177,11 @@ const PICS = { library: {
   intro: () => `<svg width="180" height="116" viewBox="0 0 180 116" aria-hidden="true">${[[20, 20, 66, 5], [43, 24, 80, 3], [70, 16, 58, 1], [89, 26, 88, 5], [118, 18, 70, 3], [139, 22, 62, 2]].map(([x, w, h, c], i) => `<rect class="bk" style="--n:${i}" x="${x}" y="${104 - h}" width="${w}" height="${h}" rx="3" fill="${c === 5 ? '#FBF3E2' : c === 3 ? 'var(--a)' : c === 1 ? 'var(--m2)' : 'var(--s2)'}"/>`).join('')}<rect x="6" y="104" width="168" height="8" rx="4" fill="#fff"/></svg>`,
   scene: () => {
     const shelf = (y, seed, gap) => { let x = -6, o = '', i = 0; while (x < 400) { const w = 13 + (seed * 7 + i * 11) % 14, h = 52 + (seed * 13 + i * 17) % 24; if (!(gap && x > 120 && x < 150)) o += `<rect x="${x}" y="${y - h}" width="${w}" height="${h}" rx="2" fill="var(--s${1 + (i * 3 + seed) % 5})"/><rect x="${x}" y="${y - h + 9}" width="${w}" height="4" fill="#fff" opacity=".28"/>`; x += w + 1.5; i++; } return o + `<rect x="0" y="${y}" width="400" height="11" fill="var(--m)"/><rect x="0" y="${y + 11}" width="400" height="5" opacity=".16"/>`; };
-    return `<svg class="scene" viewBox="0 0 390 400" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Bookshelves, a reading lamp and a cat asleep on a stack of books"><g>${shelf(92, 1)}${shelf(190, 4, 1)}</g><g class="slide"><rect x="126" y="122" width="19" height="68" rx="2" fill="var(--a)"/><rect x="126" y="133" width="19" height="5" fill="#fff" opacity=".5"/></g><g class="lamp"><path d="M270 0V212" stroke="var(--m)" stroke-width="4"/><path d="M234 250L150 400H390L306 250z" fill="#FFE9A8" opacity=".38"/><path d="M230 250q4-40 40-40t40 40z" fill="var(--m2)"/><ellipse cx="270" cy="251" rx="22" ry="6" fill="#FFF2C4"/></g><rect y="362" width="390" height="40" fill="var(--m2)"/><rect y="362" width="390" height="6" fill="#fff" opacity=".16"/><rect x="186" y="342" width="156" height="20" rx="4" fill="var(--s1)"/><rect x="200" y="346" width="138" height="12" fill="#FBF3E2"/><rect x="198" y="322" width="138" height="20" rx="4" fill="var(--s2)"/><rect x="198" y="326" width="126" height="12" fill="#FBF3E2"/><g fill="#3B2C24"><path class="tail" d="M308 316q34-4 28-30q-2-9-9-6q3 20-22 22z"/><ellipse class="breath" cx="266" cy="300" rx="52" ry="23"/><circle cx="222" cy="296" r="19"/><path d="M206 288l1-20 14 10zM238 288l1-20-14 10z"/></g><path d="M211 298q4 4 8 0M225 298q4 4 8 0" stroke="#F6DFC0" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M60 362q-14 0-16-36h52q-2 36-16 36z" fill="var(--s3)"/><path d="M70 328q-34-14-32-52q30 10 32 52q-2-46 24-62q14 34-24 62" fill="#5E7F55"/></svg>`;
-  } } };
+    return `<svg class="scene" viewBox="30 0 360 400" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Bookshelves, a reading lamp and a cat asleep on a stack of books"><g class="px" data-p="-7">${shelf(92, 1)}${shelf(190, 4, 1)}</g><g class="slide"><rect x="126" y="122" width="19" height="68" rx="2" fill="var(--a)"/><rect x="126" y="133" width="19" height="5" fill="#fff" opacity=".5"/></g><g class="lamp"><path d="M270 0V212" stroke="var(--m)" stroke-width="4"/><path d="M234 250L150 400H390L306 250z" fill="#FFE9A8" opacity=".38"/><path d="M230 250q4-40 40-40t40 40z" fill="var(--m2)"/><ellipse cx="270" cy="251" rx="22" ry="6" fill="#FFF2C4"/></g><rect y="362" width="390" height="40" fill="var(--m2)"/><rect y="362" width="390" height="6" fill="#fff" opacity=".16"/><rect x="186" y="342" width="156" height="20" rx="4" fill="var(--s1)"/><rect x="200" y="346" width="138" height="12" fill="#FBF3E2"/><rect x="198" y="322" width="138" height="20" rx="4" fill="var(--s2)"/><rect x="198" y="326" width="126" height="12" fill="#FBF3E2"/><g class="sc"><g class="st0 k"><path class="tail" d="M308 316q34-4 28-30q-2-9-9-6q3 20-22 22z"/><ellipse class="breath" cx="266" cy="300" rx="52" ry="23"/><circle cx="222" cy="296" r="19"/><path d="M206 288l1-20 14 10zM238 288l1-20-14 10z"/></g><path class="es" d="M211 298q4 4 8 0M225 298q4 4 8 0" stroke="#F6DFC0" stroke-width="2" fill="none" stroke-linecap="round"/><g class="st0"><g class="eo"><ellipse class="ey" cx="215" cy="296" rx="5.200" ry="5.600"/><ellipse class="ey" cx="230" cy="296" rx="5.200" ry="5.600"/><ellipse cx="215" cy="296" rx="1.800" ry="4.300" fill="#1B130E"/><ellipse cx="230" cy="296" rx="1.800" ry="4.300" fill="#1B130E"/></g></g><g class="st1"><path class="ks" d="M316 280q22-14 12-50" stroke-width="9"/><path class="k" d="M188 321q-3-9 8-9q22-6 40-18q30-32 66-32q24 4 21 59h-17q2-18-10-19q-30 4-62 19z"/><circle class="k" cx="214" cy="292" r="18"/><path class="k" d="M199 284l0-20 15 10zM229 284l2-20-15 9z"/><ellipse class="ey" cx="208" cy="291" rx="5" ry="5.400"/><ellipse class="ey" cx="222" cy="291" rx="5" ry="5.400"/><ellipse cx="208" cy="291" rx="2.200" ry="4.300" fill="#1B130E"/><ellipse cx="222" cy="291" rx="2.200" ry="4.300" fill="#1B130E"/></g></g>${[[250, 380, 0], [282, 372, 1.3], [312, 384, 2.4], [336, 368, 3.6], [232, 366, 4.6], [298, 350, 5.5]].map(m => `<circle class="mote" cx="${m[0]}" cy="${m[1]}" r="2.200" style="animation-delay:${m[2]}s"/>`).join('')}<path d="M60 362q-14 0-16-36h52q-2 36-16 36z" fill="var(--s3)"/><path d="M70 328q-34-14-32-52q30 10 32 52q-2-46 24-62q14 34-24 62" fill="#5E7F55"/></svg>`;
+  },
+  cat: `<svg viewBox="0 0 80 84" aria-hidden="true"><path class="ks tl" d="M55 75C75 78 80 60 70 50" stroke-width="8"/><path class="k bo" d="M20 82C14 60 24 42 40 42S66 60 60 82z"/><path class="k2" d="M32 82C30 66 34 55 40 55S50 66 48 82z"/><ellipse class="k" cx="31" cy="80" rx="9" ry="4"/><ellipse class="k" cx="49" cy="80" rx="9" ry="4"/><g class="he"><path class="k" d="M21 26L19 4L37 14zM59 26L61 4L43 14z"/><path d="M24 17L23 10L30 14zM56 17L57 10L50 14z" fill="#D98A7A"/><ellipse class="k" cx="40" cy="28" rx="21" ry="17"/><ellipse class="k2" cx="40" cy="36" rx="8.500" ry="5.500"/><path d="M37.500 32.500h5L40 35.500z" fill="#D98A7A"/><path d="M40 35.500v2M36 38q2 2 4-.5q2 2.500 4 .5" stroke="#6B4A3A" stroke-width="1.200" fill="none" stroke-linecap="round"/><path d="M27 35l-13-2M27 38l-12 3M53 35l13-2M53 38l12 3" stroke="var(--cat2)" stroke-width="1" opacity=".8"/><g class="open"><circle class="ey" cx="32" cy="26.500" r="5.600"/><circle class="ey" cx="48" cy="26.500" r="5.600"/><g class="pu"><ellipse cx="32" cy="26.500" rx="2.500" ry="4.200" fill="#1B130E"/><ellipse cx="48" cy="26.500" rx="2.500" ry="4.200" fill="#1B130E"/><circle cx="33.300" cy="24.800" r="1.100" fill="#fff"/><circle cx="49.300" cy="24.800" r="1.100" fill="#fff"/></g></g><path class="shut" d="M27 27q5 4 10 0M43 27q5 4 10 0" stroke="var(--cat2)" stroke-width="2" fill="none" stroke-linecap="round"/><path class="joy" d="M27 29q5-7 10 0M43 29q5-7 10 0" stroke="var(--cat2)" stroke-width="2.400" fill="none" stroke-linecap="round"/></g><g class="zz" fill="#fff" font-family="Literata,Georgia,serif" font-weight="700"><text x="60" y="10" font-size="12">z</text><text x="66" y="2" font-size="15">z</text></g><g class="mark"><circle cx="8" cy="10" r="9" fill="var(--a)"/><path d="M8 5v6M8 14.500v.1" stroke="var(--d)" stroke-width="2.600" stroke-linecap="round"/></g></svg>`,
+  leap: `<svg viewBox="0 0 130 90" aria-hidden="true"><path class="ks" d="M26 56Q6 52 4 28" stroke-width="8"/><path class="ks" d="M36 60L12 82M44 64L26 86M88 46L118 44M84 50L112 60" stroke-width="10"/><path class="k" d="M20 58C28 36 62 24 92 26C108 30 104 50 88 54C68 58 52 66 38 72C26 74 18 68 20 58z"/><circle class="k" cx="102" cy="26" r="15"/><path class="k" d="M91 17L89-1L104 9zM106 11L118-2L117 18z"/><circle class="ey" cx="103" cy="24" r="4"/><circle class="ey" cx="112" cy="25" r="3.600"/><circle cx="104" cy="24" r="2" fill="#1B130E"/><circle cx="113" cy="25" r="2" fill="#1B130E"/><path d="M114 31h4l-2 2.500z" fill="#D98A7A"/></svg>`
+} };
 const pic = PICS[BOOT.scene] || PICS.library;
 
 // ---------- state and calls to the server ----------
@@ -130,14 +197,14 @@ async function run(fn, arg) {
 }
 function take(d) { S.d = d; theme(d.settings.theme); document.title = d.settings.appName; }
 async function load(first) {
-  try { take(await run('load')); if (first) await S.intro; draw(first); (S.d.warn || []).forEach(w => toast(w)); return true; }
+  try { take(await run('load')); if (first) await S.intro; if (S.woke && FX.level) { await leapIn(); S.woke = 0; } else { draw(first); if (first) arrive(); } (S.d.warn || []).forEach(w => toast(w)); return true; }
   catch (e) { if (first) await S.intro; if (e.code || first) gate(e); else toast(e.message); return false; }
 }
 function gate(e) { if (e.code === 'REGISTER') return regView(); close(); app.className = ''; app.innerHTML = `<div class="reg">${pic.scene()}<div class="pane"><h1>${T(e.code === 'WAIT' ? 'Almost there' : e.code === 'BLOCKED' ? 'No access' : 'Something went wrong')}</h1><p class="pre">${esc(e.message)}</p><button class="go" id="again">${ic('refresh')}${T('Try again')}</button></div></div>`; $('#again').onclick = ev => busy(ev.target.closest('button'), () => load(true)); }
 
 // ---------- look ----------
 let dark = store.get('sat_dark') === null ? matchMedia('(prefers-color-scheme:dark)').matches : store.get('sat_dark') === '1';
-function theme(t) { document.body.dataset.t = t || BOOT.theme; document.body.dataset.m = dark ? 'dark' : 'light'; }
+function theme(t) { FX.set(); document.body.dataset.t = t || BOOT.theme; document.body.dataset.m = dark ? 'dark' : 'light'; }
 
 // ---------- values ----------
 const cfg = () => S.d.settings, tab = k => S.d.tables.find(t => t.key === k), fld = (t, k) => t.fields.find(f => f.key === k);
@@ -159,7 +226,19 @@ function val(t, f, r) {
 function name(t, r) { const f = t.fields[0]; if (!f) return r.code; if (f.type === 'Reference') return r.code; return String(val(t, f, r) || r.code); }
 const count = (n, a, b) => tr(n === 1 ? a : b, num(n));
 const colour = s => { let h = 7; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h % 5; };
-const cover = (t, r) => { const n = colour(r.code), nm = name(t, r); return `<span class="cv ${t.icon === 'book' ? '' : 'o'}" style="background:var(--s${n + 1});color:${n === 4 || n === 2 || (n === 1 && document.body.dataset.t === 'Ink') ? '#33200F' : '#fff'}" aria-hidden="true">${esc((nm.replace(/^(The|A|An) /, '')[0] || '?').toUpperCase())}</span>`; };
+const paint = n => `--bg:var(--s${n + 1});--fg:${n === 4 || n === 2 || (n === 1 && document.body.dataset.t === 'Ink') ? '#33200F' : '#fff'}`;
+// six cover patterns; the same book always gets the same one
+const motif = code => { const k = colour(code + '~') + (colour(code + '#') > 2 ? 1 : 0), o = 'fill="var(--fg)" opacity=".2"', l = 'stroke="var(--fg)" opacity=".28" fill="none"'; return `<svg viewBox="0 0 44 62" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${[`<path ${o} d="M6 8h38v7H6zM6 21h38v3H6zM6 47h38v7H6z"/>`, `<g ${l} stroke-width="3"><circle cx="25" cy="31" r="8"/><circle cx="25" cy="31" r="17"/><circle cx="25" cy="31" r="26"/></g>`, `<path ${l} stroke-width="5" d="M-6 26L30-10M0 44L48-4M8 60L60 8M24 68L60 32"/>`, `<path ${o} d="M9 62V34a16 16 0 0132 0v28zM16 62V36a9 9 0 0118 0v26z" fill-rule="evenodd"/>`, `<g ${o}>${[0, 1, 2, 3, 4].map(y => [0, 1, 2].map(x => `<circle cx="${14 + x * 12}" cy="${7 + y * 12}" r="2.800"/>`).join('')).join('')}</g>`, `<path ${o} d="M6 62L25 28L44 62zM6 0L25 34L44 0z"/>`][k]}</svg>`; };
+const cover = (t, r) => { const nm = name(t, r), l = esc((nm.replace(/^(The|A|An) /, '')[0] || '?').toUpperCase()); return `<span class="cv ${t.icon === 'book' ? '' : 'o'}" style="${paint(colour(r.code))};background:var(--bg);color:var(--fg)" aria-hidden="true">${t.icon === 'book' ? motif(r.code) : ''}<span>${l}</span></span>`; };
+const bigBook = (t, r) => `<div class="b3" aria-hidden="true"><div class="in" style="width:96px;${paint(colour(r.code))}"><div class="big">${motif(r.code)}<b>${esc(name(t, r).slice(0, 44))}</b></div><div class="pg"></div></div></div>`;
+function shelf() {
+  const c = F(), t = tab(c.items), L = {}, a = recs(c.items); if (t.icon !== 'book' || !a.length) return '';
+  loans().filter(openL).forEach(l => { const o = L[l[c.item]] || (L[l[c.item]] = { late: 0 }); if (l._late > o.late) { o.late = l._late; o.l = l; } });
+  const x = a.map(r => ({ r, late: (L[r.code] || {}).late || 0, l: (L[r.code] || {}).l })).sort((p, q) => (q.late > 0) - (p.late > 0) || name(t, p.r).localeCompare(name(t, q.r))).slice(0, 30);
+  // late books are spread over the shelf instead of standing side by side
+  const lt = x.filter(p => p.late), ot = x.filter(p => !p.late), out = []; ot.forEach((p, i) => { if (i % 3 === 1 && lt.length) out.push(lt.shift()); out.push(p); }); out.push(...lt);
+  return `<section class="shelf"><div class="cap"><h2>${T('On the shelf')}</h2></div><div class="books">${out.map((p, i) => { const n = colour(p.r.code), h = colour(p.r.code + 'h'), gone = !p.r._free && !p.late, nm = name(t, p.r); return `<div role="button" tabindex="0" class="spn ${p.late ? 'late' : gone ? 'gone' : ''}" style="--n:${Math.min(i, 14)};--w:${34 + h * 2}px;--hh:${130 + h * 8}px;${gone ? '' : paint(n)}" data-r="${esc(p.late ? c.table + '|' + p.l.code : t.key + '|' + p.r.code)}" aria-label="${esc(nm + ', ' + (p.late ? count(p.late, '{0} day late', '{0} days late') : gone ? tr('all copies on loan') : tr('{0} left', p.r._free)))}">${p.late ? `<span class="rib">${T('{0}d late', p.late)}</span>` : ''}<span class="tt">${esc(nm)}</span><span class="side">${motif(p.r.code)}<b>${esc(nm)}</b></span></div>`; }).join('')}</div><div class="plank"></div><p class="cap2">${T('Pulled out: late. Dashed: all copies on loan. Tap a book to open it.')}</p></section>`;
+}
 
 // ---------- rows ----------
 const openL = r => !r[F().back], loans = () => recs(F().table), late = () => loans().filter(r => openL(r) && r._late);
@@ -167,7 +246,8 @@ function row(t, r) {
   if (isFlow(t.key)) {
     const c = F(), it = rec(c.items, r[c.item]), o = openL(r), n = r._late, fine = r[c.fine] || 0;
     const tag = o ? n ? ['x', count(n, '{0} day late', '{0} days late')] : ['', tr('Borrowed')] : fine ? [r[c.paid] === 'Yes' ? 'n' : 'x', money(fine)] : ['n', tr('Returned')];
-    return `<button class="row" data-r="${esc(t.key + '|' + r.code)}">${cover(tab(c.items), it || { code: r[c.item] })}<div><b>${esc(val(t, fld(t, c.item), r))}</b><span class="mu">${esc(val(t, fld(t, c.person), r))}<br>${o ? T('due {0}', fd(r[c.due])) : T('returned {0}', fd(r[c.back]))}</span></div><span class="tag ${tag[0]}">${esc(tag[1])}</span></button>`;
+    const sw = o && S.me.edit && S.v === 't:' + c.table;
+    return `${sw ? `<div class="sw"><span class="un">${ic('loan')}${T('Return')}</span>` : ''}<button class="row" data-r="${esc(t.key + '|' + r.code)}">${cover(tab(c.items), it || { code: r[c.item] })}<div><b>${esc(val(t, fld(t, c.item), r))}</b><span class="mu">${esc(val(t, fld(t, c.person), r))}<br>${o ? T('due {0}', fd(r[c.due])) : T('returned {0}', fd(r[c.back]))}</span></div><span class="tag ${tag[0]}">${esc(tag[1])}</span></button>${sw ? '</div>' : ''}`;
   }
   const more = t.fields.slice(1).filter(f => f.list).map(f => val(t, f, r)).filter(String).slice(0, 3), free = F() && F().items === t.key && r._free !== undefined;
   const has = F() && F().people === t.key ? loans().filter(l => openL(l) && l[F().person] === r.code).length : 0;
@@ -201,7 +281,7 @@ const VIEW = {
     if (!S.d.tables.some(t => recs(t.key).length)) return `<section class="card empty"><h2>${T('Welcome to {0}', cfg().appName)}</h2><p>${S.me.edit ? T('Your app is ready. Add your first record, or look around with sample data first.') : T('Records will show up here.')}</p>${S.me.edit ? `<button class="go" data-a="add" data-k="${esc(S.d.tables[0].key)}">${ic('plus')}${T('Add to {0}', S.d.tables[0].name)}</button>` : ''}${S.me.master ? `<button class="alt" data-a="sample">${T('Load sample data')}</button>` : ''}</section>`;
     const tiles = c ? [[tab(c.items).name, recs(c.items).reduce((s, r) => s + (+r[c.qty] || 0), 0), 't:' + c.items], [tr('On loan'), loans().filter(openL).length, 't:' + c.table], [tr('Overdue'), late().length, 't:' + c.table, 'Overdue'], [tab(c.people).name, recs(c.people).length, 't:' + c.people]]
       : S.d.tables.slice(0, 4).map(t => [t.name, recs(t.key).length, 't:' + t.key]);
-    let h = `<div class="st">${tiles.map(x => `<button class="card ${x[3] && x[1] ? 'hot' : ''}" data-v="${esc(x[2])}" data-c="${x[3] || ''}"><span class="num" data-n="${x[1]}">${num(x[1])}</span><span class="mu">${esc(x[0])}</span></button>`).join('')}</div><div class="wide">`;
+    let h = `${c ? shelf() : ''}<div class="st">${tiles.map(x => `<button class="card ${x[3] && x[1] ? 'hot' : ''}" data-v="${esc(x[2])}" data-c="${x[3] || ''}"><span class="num" data-n="${x[1]}">${num(x[1])}</span><span class="mu">${esc(x[0])}</span></button>`).join('')}</div><div class="wide">`;
     if (c) {
       const t = tab(c.table), soon = loans().filter(r => openL(r) && !r._late && dno(r[c.due]) - dno(S.d.today) <= 2), a = [...late().sort((x, y) => y._late - x._late), ...soon.sort((x, y) => x[c.due] < y[c.due] ? -1 : 1)], y = S.d.today.slice(0, 4), m = {};
       h += `<section class="card"><h2>${T('Needs attention')}</h2>${a.slice(0, 6).map(r => row(t, r)).join('') || `<p class="mu">${T('Nothing is late or due in the next two days.')}</p>`}</section>`;
@@ -239,13 +319,17 @@ const VIEW = {
     const y = +S.d.today.slice(0, 4);
     return `<form class="card" id="arc" style="display:grid;gap:13px;max-width:600px"><p>${T('Start the new year light: a full copy of the spreadsheet and the yearly report are saved in Google Drive first, then finished records of that year are removed from the app. Lists, open records and unpaid fines stay.')}</p><label>${T('Year')}<select id="ay">${[1, 2, 3, 4].map(i => `<option>${y - i}</option>`).join('')}</select></label><p class="err" aria-live="polite"></p><button class="go">${T('Check this year')}</button><div id="aout" style="display:grid;gap:12px"></div></form>`;
   },
+  effects() {
+    const p = FX.pick, o = [['Auto', tr('Automatic'), tr('Medium on a phone, Full on a laptop.')], ['Off', tr('Off'), tr('No movement at all.')], ['Medium', tr('Medium'), tr('The cat, the shelf and smooth pages. Light on the battery.')], ['Full', tr('Full'), tr('Everything, including 3D books. Best on a laptop or a newer phone.')]];
+    return `<section class="card" style="max-width:600px">${o.map(x => `<button class="opt" data-fx="${x[0]}" aria-pressed="${x[0] === p}"><span class="o"></span><span><b>${esc(x[1])}</b><span class="mu">${esc(x[2])}</span></span></button>`).join('')}</section><p class="mu">${T('This choice is kept on this device only.')}</p>`;
+  },
   about() {
     const w = BOOT.help.wa, m = BOOT.help.email;
     return `<section class="card" style="display:grid;gap:10px;max-width:600px"><h2 style="margin:0">${esc(cfg().appName)}</h2>${cfg().businessName ? `<p>${esc(cfg().businessName)}</p>` : ''}<p class="mu">${T('Version {0}', BOOT.version)}</p><p>${T('All data lives in the Google Drive of the owner of this app.')}</p><p class="mu">${T('This device: {0}', S.me.name)}</p><button class="alt" data-a="rename">${T('Rename this device')}</button></section>${w || m ? `<section class="card" style="display:grid;gap:12px;max-width:600px"><h2 style="margin:0">${T('Need help?')}</h2><p>${T('Stuck, or would you like the app installed for you? Get in touch.')}</p>${w ? `<a class="go" target="_blank" rel="noopener" href="https://wa.me/${esc(w)}">WhatsApp +${esc(w)}</a>` : ''}${m ? `<a class="alt" target="_blank" rel="noopener" href="mailto:${esc(m)}">${esc(m)}</a>` : ''}</section>` : ''}<p class="mu">${T('Made by {0}. Open source, MIT license.', 'raduwe')}</p>`;
   }
 };
-const TITLE = { home: () => [tr('Good to see you'), new Date(S.d.today + 'T00:00:00Z').getUTCDate() + ' ' + tr(MON[S.d.today.slice(5, 7) - 1]) + ' ' + S.d.today.slice(0, 4)], more: () => [tr('More'), S.me.name], reports: () => [tr('Reports'), tr('Monthly and yearly PDF')], history: () => [tr('History'), tr('Every change, who and when')], accesslog: () => [tr('Access log'), tr('What other devices did')], devices: () => [tr('Devices'), tr('Approve, allow editing, block')], settings: () => [tr('Settings'), tr('Rules, look, tables and fields')], archive: () => [tr('Yearly archive'), tr('Keep the app fast')], about: () => [tr('About'), tr('Version and help')] };
-const menu = () => [S.me.edit && ['reports', 'chart'], ['history', 'clock'], S.me.master && ['devices', 'phone'], S.me.master && ['settings', 'gear'], S.me.master && ['archive', 'file'], ['about', 'info']].filter(Boolean).map(x => [...x, ...TITLE[x[0]]()]);
+const TITLE = { home: () => [tr('Good to see you'), new Date(S.d.today + 'T00:00:00Z').getUTCDate() + ' ' + tr(MON[S.d.today.slice(5, 7) - 1]) + ' ' + S.d.today.slice(0, 4)], more: () => [tr('More'), S.me.name], reports: () => [tr('Reports'), tr('Monthly and yearly PDF')], history: () => [tr('History'), tr('Every change, who and when')], accesslog: () => [tr('Access log'), tr('What other devices did')], devices: () => [tr('Devices'), tr('Approve, allow editing, block')], settings: () => [tr('Settings'), tr('Rules, look, tables and fields')], archive: () => [tr('Yearly archive'), tr('Keep the app fast')], effects: () => [tr('Effects'), tr('Movement and 3D on this device')], about: () => [tr('About'), tr('Version and help')] };
+const menu = () => [S.me.edit && ['reports', 'chart'], ['history', 'clock'], S.me.master && ['devices', 'phone'], S.me.master && ['settings', 'gear'], S.me.master && ['archive', 'file'], ['effects', 'star'], ['about', 'info']].filter(Boolean).map(x => [...x, ...TITLE[x[0]]()]);
 // two tables fit in the bottom bar: the main list and the transactions
 const navT = () => { const t = S.d.tables, c = F(), a = c ? [tab(c.items), tab(c.table)] : [t[0], t.find((x, i) => i && x.type === 'Transactions') || t[1]]; return a.filter(Boolean); };
 const skel = () => '<section class="card">' + '<div class="skel"></div>'.repeat(5) + '</section>';
@@ -263,11 +347,14 @@ function draw(anim) {
   const btn = (v, i, l, b) => `<button data-v="${esc(v)}" ${v === S.v ? 'aria-current="page"' : ''}>${ic(i)}${esc(l)}${b ? `<span class="bd">${b}</span>` : ''}</button>`, badge = k => isFlow(k) ? n : 0;
   const N = [btn('home', 'home', tr('Home')), ...nav.map(x => btn('t:' + x.key, x.icon, x.name, badge(x.key))), btn('more', 'more', tr('More'), S.d.waiting || 0)];
   if (edit) N.splice(2, 0, `<button class="fab" data-a="fab" aria-label="${T(F() ? 'New loan' : 'Add')}">${ic('plus')}</button>`);
+  const at = main.includes(S.v) ? N.findIndex(x => x.includes('aria-current')) : -1, was = S.at === undefined ? at : S.at;
   app.className = 'in';
-  app.innerHTML = `<aside><h3>${ic('book')}${esc(cfg().appName)}</h3>${edit ? `<button class="go" data-a="fab">${ic('plus')}${T(F() ? 'New loan' : 'Add')}</button>` : ''}${btn('home', 'home', tr('Home'))}${S.d.tables.map(x => btn('t:' + x.key, x.icon, x.name, badge(x.key))).join('')}<hr>${menu().map(x => btn(x[0], x[1], x[2], x[0] === 'devices' ? S.d.waiting : 0)).join('')}</aside><div class="page"><header><div class="r">${main.includes(S.v) ? '' : `<button data-v="${S.v === 'accesslog' ? 'devices' : 'more'}" aria-label="${T('Back')}">${ic('back')}</button>`}<div class="b">${ic('book')}${esc(cfg().appName)}</div><button data-a="reload" aria-label="${T('Refresh')}">${ic('refresh')}</button><button data-a="dark" aria-label="${T('Light or dark')}">${ic(dark ? 'sun' : 'moon')}</button></div><h1>${esc(top[0])}</h1><p>${esc(top[1])}</p></header><main ${anim ? '' : 'style="animation:none"'}>${t ? VIEW.table(t) : VIEW[S.v]()}</main><nav>${N.join('')}</nav></div>`;
-  if (anim && !quiet) $$('.num[data-n]').forEach(e => { const t0 = performance.now(), M = +e.dataset.n, st = x => { const p = Math.max(0, Math.min(1, (x - t0) / 650)); e.textContent = num(Math.round(M * (1 - (1 - p) ** 3))); if (p < 1) requestAnimationFrame(st); }; requestAnimationFrame(st); });
+  app.innerHTML = `<aside><h3>${ic('book')}${esc(cfg().appName)}</h3>${edit ? `<button class="go" data-a="fab">${ic('plus')}${T(F() ? 'New loan' : 'Add')}</button>` : ''}${btn('home', 'home', tr('Home'))}${S.d.tables.map(x => btn('t:' + x.key, x.icon, x.name, badge(x.key))).join('')}<hr>${menu().map(x => btn(x[0], x[1], x[2], x[0] === 'devices' ? S.d.waiting : 0)).join('')}</aside><div class="page"><header><div class="r">${main.includes(S.v) ? '' : `<button data-v="${S.v === 'accesslog' ? 'devices' : 'more'}" aria-label="${T('Back')}">${ic('back')}</button>`}<div class="b">${ic('book')}${esc(cfg().appName)}</div><button data-a="reload" aria-label="${T('Refresh')}">${ic('refresh')}</button><button data-a="dark" aria-label="${T('Light or dark')}">${ic(dark ? 'sun' : 'moon')}</button></div><h1>${esc(top[0])}</h1><p>${esc(top[1])}</p></header><main class="${anim ? 'an' : ''}" style="--dx:${S.dx || 24}px">${t ? VIEW.table(t) : VIEW[S.v]()}</main><nav>${at >= 0 && N.length === 5 ? `<i class="ind" style="transform:translateX(${was * 100}%)"></i>` : ''}${N.join('')}</nav></div>`;
+  const ind = $('nav .ind'); if (ind) { if (was !== at) requestAnimationFrame(() => requestAnimationFrame(() => { ind.style.transform = `translateX(${at * 100}%)`; })); S.at = at; }
+  cat();
+  if (anim && FX.level) $$('.num[data-n]').forEach(e => { const t0 = performance.now(), M = +e.dataset.n, st = x => { const p = Math.max(0, Math.min(1, (x - t0) / 650)); e.textContent = num(Math.round(M * (1 - (1 - p) ** 3))); if (p < 1) requestAnimationFrame(st); }; requestAnimationFrame(st); });
 }
-function go(v, chip) { S.v = v; S.q = ''; S.chip = chip || ''; S.n = 40; delete S.x.history; delete S.x.accessLog; delete S.x.devices; draw(true); scrollTo(0, 0); }
+function go(v, chip) { const od = ['home', ...navT().map(t => 't:' + t.key), 'more'], i = od.indexOf(v), j = od.indexOf(S.v); S.dx = i < 0 ? 24 : j < 0 ? -24 : i < j ? -24 : 24; S.v = v; S.q = ''; S.chip = chip || ''; S.n = 40; delete S.x.history; delete S.x.accessLog; delete S.x.devices; draw(true); scrollTo(0, 0); if (isFlow(v.slice(2)) && S.me.edit && !store.get('sat_tip') && loans().some(openL) && FX.level) { store.set('sat_tip', '1'); setTimeout(() => say(tr('Tip: swipe a loan to the right to return it.')), 700); } }
 
 // ---------- messages and panels ----------
 function toast(m, undo) {
@@ -277,7 +364,16 @@ function toast(m, undo) {
   if (undo) $('button', t).onclick = () => { t.remove(); undo(); };
   setTimeout(() => t.remove(), undo ? 5000 : Math.max(3200, m.length * 60));
 }
-function done(t, s) { const d = document.createElement('div'); d.className = 'done'; d.setAttribute('role', 'alert'); d.innerHTML = `<div><svg viewBox="0 0 58 58"><circle cx="29" cy="29" r="26"/><path d="M17 30l8 8 16-17"/></svg><h3>${esc(t)}</h3><p class="mu">${esc(s || '')}</p></div>`; document.body.append(d); d.onclick = () => d.remove(); setTimeout(() => d.remove(), 1700); }
+// b = { way: 'in' | 'out', code } shows a book going back to the shelf or leaving it, otherwise a tick
+function done(t, s, b) {
+  $$('.done').forEach(e => e.remove());
+  const d = document.createElement('div'); d.className = 'done'; d.setAttribute('role', 'alert');
+  const show = b && FX.level && pic.cat, W = [22, 26, 20, 28, 24, 22, 26], H = [70, 82, 64, 84, 74, 88, 68];
+  let x = 14;
+  const ms = show ? `<div class="ms">${W.map((w, i) => { const l = x; x += w + 2; return `<i class="${i === 3 ? b.way === 'in' ? 'in' : 'ot' : i < 3 ? 'nl' : 'nr'}" style="left:${l}px;width:${w}px;height:${H[i]}px;--bg:var(--s${i === 3 ? colour(b.code) + 1 : [1, 3, 2, 0, 4, 2, 3][i]})"></i>`; }).join('')}<i class="pl"></i>${b.way === 'in' ? [0, 45, 90, 135, 180, 225, 270, 315].map(g => `<u style="--g:${g}deg"></u>`).join('') : ''}</div>` : '<svg viewBox="0 0 58 58"><circle cx="29" cy="29" r="26"/><path d="M17 30l8 8 16-17"/></svg>';
+  d.innerHTML = `<div>${ms}<h3>${esc(t)}</h3><p class="mu">${esc(s || '')}</p></div>`; document.body.append(d); setTimeout(() => d.remove(), show ? 2000 : 1500);
+  if (b) mood('happy', 1100);
+}
 function close() { const o = $('.ov'); if (o) o.remove(); document.body.style.overflow = ''; }
 function sheet(h) {
   close();
@@ -292,14 +388,14 @@ function sheet(h) {
   s.onsubmit = e => e.preventDefault(); s.focus({ preventScroll: true });
   return s;
 }
-addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
-function bad(box, msg, form) { const f = form || box.closest('form'); $('.err', f).textContent = msg; if (!box) return; box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake'); box.scrollIntoView({ block: 'center', behavior: quiet ? 'auto' : 'smooth' }); box.oninput = () => { box.classList.remove('shake'); $('.err', f).textContent = ''; }; }
+addEventListener('keydown', e => { if (e.key === 'Escape') close(); if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.spn')) { e.preventDefault(); e.target.click(); } });
+function bad(box, msg, form) { const f = form || box.closest('form'); $('.err', f).textContent = msg; if (!box) return; box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake'); box.scrollIntoView({ block: 'center', behavior: !FX.level ? 'auto' : 'smooth' }); box.oninput = () => { box.classList.remove('shake'); $('.err', f).textContent = ''; }; }
 async function busy(b, fn) { if (b.disabled) return; const h = b.innerHTML, w = b.offsetWidth; b.style.minWidth = w + 'px'; b.disabled = true; b.innerHTML = '<span class="spin"></span>'; try { return await fn(); } finally { b.disabled = false; b.innerHTML = h; } }
 // sends a change; on success closes the panel and shows the tick, on failure keeps the form and shows why
-async function send(form, fn, arg, title, sub) {
+async function send(form, fn, arg, title, sub, book) {
   $('.err', form).textContent = '';
   await busy($('.go[type=submit],.go:not([type])', form) || $('.go', form), async () => {
-    try { take(await run(fn, arg)); close(); draw(); done(title, sub); }
+    try { take(await run(fn, arg)); close(); draw(); done(title, sub, book); }
     catch (e) { if (e.code) return gate(e); $('.err', form).textContent = e.message; $('.err', form).scrollIntoView({ block: 'nearest' }); run('load').then(d => { take(d); draw(); }).catch(() => {}); }
   });
 }
@@ -373,19 +469,19 @@ function loanForm(item, person) {
     if (max && has + it.length > max) return bad($('[data-f=what]', s), tr('{0} already has {1} on loan. The limit is {2}.', name(tab(c.people), rec(c.people, w)), has, max));
     if (!isD(fr) || fr > now) return bad($('[data-f=from]', s), tr('{0} cannot be in the future', fld(t, c.from).name));
     if (!isD(du) || du < fr) return bad($('[data-f=due]', s), tr('{0} cannot be before {1}', fld(t, c.due).name, fld(t, c.from).name));
-    const v = collect(s, extra); if (v) send(s, 'flow', { act: 'loan', person: w, items: it, from: fr, due: du, values: v }, tr('Loan saved'), tr('Due {0}', fd(du)));
+    const v = collect(s, extra); if (v) send(s, 'flow', { act: 'loan', person: w, items: it, from: fr, due: du, values: v }, tr('Loan saved'), tr('Due {0}', fd(du)), { way: 'out', code: it[0] });
   };
 }
 function details(t, r) {
   const c = F(), ed = S.me.edit, fl = isFlow(t.key), o = fl && openL(r), item = c && c.items === t.key, man = c && c.people === t.key, title = fl ? val(t, fld(t, c.item), r) : name(t, r);
   const fs = t.fields.filter(f => val(t, f, r) !== '' && !(fl && f.key === c.fine && !r[c.fine])), about = fl ? [] : c && (item || man) ? loans().filter(l => l[item ? c.item : c.person] === r.code).sort((a, b) => openL(b) - openL(a) || (a[c.from] < b[c.from] ? 1 : -1)).slice(0, 5) : [];
-  const s = sheet(`<div style="display:flex;gap:14px;align-items:center">${cover(fl ? tab(c.items) : t, fl ? rec(c.items, r[c.item]) || { code: r[c.item] } : r)}<div><h2>${esc(title)}</h2><p class="mu">${esc(r.code)}</p></div></div><dl class="kv sum">${fs.map(f => `<dt>${esc(f.name)}</dt><dd>${esc(val(t, f, r))}</dd>`).join('')}${item ? `<dt>${T('Available')}</dt><dd>${T('{0} of {1}', num(r._free || 0), num(r[c.qty] || 0))}</dd>` : ''}${o && r._late ? `<dt>${T('Days late')}</dt><dd>${r._late}</dd>` : ''}</dl>
+  const bt = fl ? tab(c.items) : t, br = fl ? rec(c.items, r[c.item]) || { code: r[c.item] } : r, s = sheet(`<div style="display:flex;gap:20px;align-items:center">${bt.icon === 'book' ? bigBook(bt, br) : cover(bt, br)}<div><h2>${esc(title)}</h2><p class="mu">${esc(r.code)}</p></div></div><dl class="kv sum">${fs.map(f => `<dt>${esc(f.name)}</dt><dd>${esc(val(t, f, r))}</dd>`).join('')}${item ? `<dt>${T('Available')}</dt><dd>${T('{0} of {1}', num(r._free || 0), num(r[c.qty] || 0))}</dd>` : ''}${o && r._late ? `<dt>${T('Days late')}</dt><dd>${r._late}</dd>` : ''}</dl>
   ${ed && o ? `<div class="two"><label data-f="on">${T('Returned on')}<input type="date" id="on" value="${S.d.today}" min="${esc(r[c.from])}" max="${S.d.today}"></label><div class="sum"><span class="mu">${T('Fine')}</span><br><b id="fn"></b></div></div><label class="chk" id="pp"><input type="checkbox" id="pd">${T('Fine paid now')}</label><button type="submit" class="go">${T('Return')}</button>` : ''}
   ${ed && fl && !o ? `<div class="two"><button type="button" class="alt" data-do="undo">${T('Undo return')}</button>${r[c.fine] ? `<button type="button" class="go" data-do="paid">${r[c.paid] === 'Yes' ? T('Mark as not paid') : T('Fine paid')}</button>` : ''}</div>` : ''}
   ${ed && (item || man) ? `<button type="button" class="go" data-do="lend">${ic('loan')}${T('New loan')}</button>` : ''}
   <p class="err" aria-live="polite"></p>${ed ? `<div class="two"><button type="button" class="alt red" data-do="del">${T('Delete')}</button><button type="button" class="alt" data-do="edit">${T('Edit')}</button></div>` : ''}<button type="button" class="alt" data-no>${T('Close')}</button>
   ${about.length ? `<div><h3 style="margin:6px 0">${T('Latest loans')}</h3>${about.map(l => `<div class="row"><div><b>${esc(val(tab(c.table), fld(tab(c.table), item ? c.person : c.item), l))}</b><span class="mu">${esc(fd(l[c.from]))} - ${openL(l) ? T('due {0}', fd(l[c.due])) : T('returned {0}', fd(l[c.back]))}</span></div>${openL(l) ? `<span class="tag ${l._late ? 'x' : ''}">${T(l._late ? 'Overdue' : 'Borrowed')}</span>` : ''}</div>`).join('')}</div>` : ''}`);
-  if (ed && o) { const calc = () => { const v = $('#on').value, n = isD(v) ? Math.max(0, dno(v) - dno(r[c.due])) * cfg().finePerDay : 0; $('#fn').textContent = n ? money(n) : tr('No fine'); $('#pp').style.display = n ? '' : 'none'; return n; }; calc(); $('#on').oninput = calc; s.onsubmit = e => { e.preventDefault(); const v = $('#on').value; if (!isD(v) || v > S.d.today) return bad($('[data-f=on]', s), tr('{0} cannot be in the future', tr('Returned on'))); if (v < r[c.from]) return bad($('[data-f=on]', s), tr('{0} cannot be before {1}', tr('Returned on'), fld(t, c.from).name)); const n = calc(); send(s, 'flow', { act: 'back', code: r.code, v: r._v, on: v, paid: $('#pd').checked }, tr('Returned'), n ? tr('Fine: {0}', money(n)) : tr('On time, no fine')); }; }
+  if (ed && o) { const calc = () => { const v = $('#on').value, n = isD(v) ? Math.max(0, dno(v) - dno(r[c.due])) * cfg().finePerDay : 0; $('#fn').textContent = n ? money(n) : tr('No fine'); $('#pp').style.display = n ? '' : 'none'; return n; }; calc(); $('#on').oninput = calc; s.onsubmit = e => { e.preventDefault(); const v = $('#on').value; if (!isD(v) || v > S.d.today) return bad($('[data-f=on]', s), tr('{0} cannot be in the future', tr('Returned on'))); if (v < r[c.from]) return bad($('[data-f=on]', s), tr('{0} cannot be before {1}', tr('Returned on'), fld(t, c.from).name)); const n = calc(); send(s, 'flow', { act: 'back', code: r.code, v: r._v, on: v, paid: $('#pd').checked }, tr('Returned'), n ? tr('Fine: {0}', money(n)) : tr('On time, no fine'), { way: 'in', code: r[c.item] }); }; }
   s.addEventListener('click', e => {
     const b = e.target.closest('[data-do]'); if (!b) return; const a = b.dataset.do;
     if (a === 'edit') return editForm(t, r); if (a === 'del') return del(t, r); if (a === 'lend') return item && !r._free ? ($('.err', s).textContent = tr('No copies left: {0}', title)) : loanForm(item ? r.code : '', man ? r.code : '');
@@ -408,22 +504,51 @@ function devSheet(d) {
 }
 function ask(title, text, label, fn, danger) { const s = sheet(`<h2>${esc(title)}</h2><p>${esc(text)}</p>${buttons(label, danger ? 'red-go' : '')}`); s.onsubmit = e => { e.preventDefault(); fn(s); }; }
 
+// ---------- the cat: sits on the header, reacts, and leads to what needs attention ----------
+const CAT = document.createElement('button'); let catT = 0, catOff = false;
+CAT.dataset.a = 'cat';
+function mood(m, ms) { if (!pic.cat || !S.d) return; clearTimeout(catT); const base = F() && late().length ? 'alert' : F() && !loans().some(openL) ? 'sleep' : ''; CAT.className = 'cat ' + (m || base); CAT.setAttribute('aria-label', catSays()); if (ms) catT = setTimeout(() => mood(), ms); }
+function catSays() { if (!F()) return tr('Hello!'); const n = late().length, soon = loans().filter(r => openL(r) && !r._late && dno(r[F().due]) === dno(S.d.today)).length; return n ? count(n, '{0} loan is late. Tap me to see it.', '{0} loans are late. Tap me to see them.') : soon ? count(soon, '{0} loan is due today.', '{0} loans are due today.') : loans().some(openL) ? tr('Everything is on time.') : tr('All books are home. Time for a nap.'); }
+function cat() { const h = $('header'); if (!pic.cat || !h) return; if (!CAT.firstChild) CAT.innerHTML = pic.cat; if (!/happy|land|hopin/.test(CAT.className)) mood(); CAT.style.visibility = catOff ? 'hidden' : ''; h.append(CAT); }
+function say(m) { $$('.say').forEach(e => e.remove()); const h = $('header'); if (!h || !pic.cat) return; const b = document.createElement('div'); b.className = 'say'; b.setAttribute('role', 'status'); b.textContent = m; h.append(b); setTimeout(() => b.remove(), 4200); }
+// the cat on the opening picture: eyes open, a stretch, then (when the data is here) a leap into the app
+function wake() { const v = $('.scene'); if (!v || !FX.level || !pic.cat) return; S.woke = performance.now(); v.classList.add('awake'); setTimeout(() => v.classList.add('stretch'), 900); }
+function unwake() { const v = $('.scene'); if (v) v.classList.remove('awake', 'stretch'); S.woke = 0; }
+async function leapIn() {
+  await wait(Math.max(0, 1900 - (performance.now() - S.woke)));
+  const sc = $('.scene .sc'), reg = $('.reg'); if (!sc || !reg) return draw(true);
+  const from = sc.getBoundingClientRect(), veil = document.createElement('div'); veil.className = 'veil'; veil.append(reg); document.body.append(veil);
+  catOff = true; scrollTo(0, 0); draw(true);
+  const to = CAT.getBoundingClientRect(), w = Math.min(from.width * .85, 210), h = w * 90 / 130, k = to.width * 1.1 / w, x0 = from.left + from.width / 2 - w / 2, y0 = from.top + from.height / 2 - h / 2, x1 = to.left + to.width / 2 - w / 2, y1 = to.top + to.height / 2 - h / 2, top = Math.min(y0, y1) - 46;
+  const f = document.createElement('div'); f.className = 'leap'; f.innerHTML = `<div>${pic.leap}</div>`; document.body.append(f); const g = f.firstChild; g.style.cssText = `width:${w}px;height:${h}px`;
+  $('.scene', veil).classList.add('gone');
+  const D = 900;
+  veil.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(1.12)' }], { duration: 520, delay: 260, easing: 'ease-in', fill: 'forwards' });
+  f.animate([{ transform: `translateX(${x0}px)` }, { transform: `translateX(${x1}px)` }], { duration: D, easing: 'cubic-bezier(.4,.1,.6,1)', fill: 'forwards' });
+  const a = g.animate([{ transform: `translateY(${y0}px) scale(1) rotate(-20deg)`, easing: 'cubic-bezier(.15,.7,.4,1)' }, { transform: `translateY(${top}px) scale(${(1 + k) / 2}) rotate(-28deg)`, offset: .66, easing: 'cubic-bezier(.6,0,.9,.6)' }, { transform: `translateY(${y1}px) scale(${k}) rotate(14deg)` }], { duration: D, fill: 'forwards' });
+  await Promise.race([a.finished, wait(D + 400)]);
+  f.remove(); veil.remove(); catOff = false; CAT.style.visibility = ''; mood('land', 500); setTimeout(() => say(catSays()), 550);
+}
+function arrive() { if (!FX.level || !pic.cat) return; mood('hopin', 750); setTimeout(() => say(catSays()), 800); }
+
 // ---------- opening ----------
-function introView() { app.className = ''; app.innerHTML = `<div class="intro">${pic.intro()}<h1>${esc(BOOT.name)}</h1><p>${esc(BOOT.business || tr(BOOT.tagline))}</p><div class="wait" role="progressbar" aria-label="${T('Loading')}"></div></div>`; S.intro = new Promise(r => setTimeout(r, quiet ? 300 : 2300)); }
+function introView() { app.className = ''; app.innerHTML = `<div class="intro">${pic.intro()}<h1>${esc(BOOT.name)}</h1><p>${esc(BOOT.business || tr(BOOT.tagline))}</p><div class="wait" role="progressbar" aria-label="${T('Loading')}"></div></div>`; S.intro = new Promise(r => setTimeout(r, FX.level ? 2300 : 300)); }
 function regView() {
   close(); app.className = '';
   app.innerHTML = `<div class="reg">${pic.scene()}<form class="pane" novalidate><h1>${T('Welcome')}</h1><p class="mu">${T('Name this device to get started. The first device becomes the master.')}</p><label data-f="n">${T('Device name')}<input id="dev" maxlength="30" placeholder="${T('For example: Front desk phone')}" autocomplete="off"></label><p class="err" aria-live="polite"></p><button class="go">${T('Register device')}</button></form></div>`;
-  $('form').onsubmit = async e => { e.preventDefault(); const n = $('#dev').value.trim(); if (!n) return bad($('[data-f=n]'), tr('{0} is required', tr('Device name'))); await busy($('.go'), async () => { try { await run('register', n); S.v = 'home'; await load(true); } catch (x) { bad($('[data-f=n]'), x.message); } }); };
+  $('form').onsubmit = async e => { e.preventDefault(); const n = $('#dev').value.trim(); if (!n) return bad($('[data-f=n]'), tr('{0} is required', tr('Device name'))); wake(); await busy($('.go'), async () => { try { await run('register', n); S.v = 'home'; await load(true); } catch (x) { unwake(); if ($('[data-f=n]')) bad($('[data-f=n]'), x.message); } }); };
 }
 
 // ---------- taps ----------
 app.addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b || !S.d) return; const d = b.dataset;
+  const b = e.target.closest('button,[role=button]'); if (!b || !S.d || S.swiped) return; const d = b.dataset;
+  if (d.fx) { store.set('sat_fx', d.fx); FX.set(); draw(); return mood('happy', 1100); }
   if (d.v) return go(d.v, d.c);
-  if (d.r) { const [k, c] = [d.r.slice(0, d.r.indexOf('|')), d.r.slice(d.r.indexOf('|') + 1)], r = rec(k, c); return r && details(tab(k), r); }
+  if (d.r) { const [k, c] = [d.r.slice(0, d.r.indexOf('|')), d.r.slice(d.r.indexOf('|') + 1)], r = rec(k, c); if (r && b.classList.contains('spn') && FX.level === 2 && !matchMedia('(hover:hover)').matches) { b.classList.add('show'); return void setTimeout(() => { b.classList.remove('show'); details(tab(k), r); }, 480); } return r && details(tab(k), r); }
   if (d.chip !== undefined) { S.chip = d.chip; S.n = 40; return draw(); }
   if (d.dev) return devSheet(S.x.devices.find(x => x.h === d.dev));
   const A = {
+    cat: () => { if (F() && late().length && !(S.v === 't:' + F().table && S.chip === 'Overdue')) return go('t:' + F().table, 'Overdue'); mood('happy', 1100); say(catSays()); },
     more: () => { S.n += 80; draw(); }, reload: () => { delete S.x.history; delete S.x.devices; delete S.x.accessLog; busy(b, () => load()); }, dark: () => { dark = !dark; store.set('sat_dark', dark ? '1' : '0'); theme(cfg().theme); draw(); },
     fab: () => F() ? loanForm() : editForm(S.v.startsWith('t:') ? tab(S.v.slice(2)) : S.d.tables[0]), add: () => isFlow(d.k) ? loanForm() : editForm(tab(d.k)),
     sample: () => busy(b, async () => { try { take(await run('sampleLoad')); draw(true); done(tr('Sample data loaded'), tr('Remove it later in Settings.')); } catch (x) { toast(x.message); } }),
@@ -433,6 +558,37 @@ app.addEventListener('click', e => {
   };
   if (d.a && A[d.a]) A[d.a]();
 });
+// swipe right on a loan: on time = returned at once (with Undo), late = opens the return form because of the fine
+let SW = null;
+app.addEventListener('pointerdown', e => { const w = e.target.closest('.sw'); if (w && e.isPrimary && e.button === 0) SW = { w, row: $('.row', w), x: e.clientX, y: e.clientY, d: 0, on: false, id: e.pointerId }; });
+app.addEventListener('pointermove', e => {
+  if (!SW || e.pointerId !== SW.id) return; const dx = e.clientX - SW.x, dy = e.clientY - SW.y;
+  if (!SW.on) { if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)) { SW = null; return; } if (dx < 12) return; SW.on = true; SW.w.classList.add('dg'); try { SW.row.setPointerCapture(e.pointerId); } catch (x) {} }
+  SW.d = Math.max(0, dx - 12); SW.row.style.transform = `translateX(${SW.d < 130 ? SW.d : 130 + (SW.d - 130) / 4}px)`; SW.w.classList.toggle('ok', SW.d > 96);
+});
+const swEnd = async e => {
+  const g = SW; SW = null; if (!g || !g.on) return; S.swiped = true; setTimeout(() => { S.swiped = false; }, 60);
+  g.w.classList.remove('dg'); const c = F(), code = g.row.dataset.r.split('|')[1], r = rec(c.table, code), yes = g.d > 96 && e.type === 'pointerup' && r;
+  if (!yes || r._late) { g.row.style.transform = ''; g.w.classList.remove('ok'); if (yes) details(tab(c.table), r); return; }
+  g.row.style.transform = 'translateX(110%)';
+  try { take(await run('flow', { act: 'back', code, v: r._v })); draw(); done(tr('Returned'), name(tab(c.items), rec(c.items, r[c.item]) || { code }), { way: 'in', code: r[c.item] }); const n = rec(c.table, code); toast(tr('Returned'), async () => { try { take(await run('flow', { act: 'undo', code, v: n._v })); draw(); } catch (x) { toast(x.message); } }); }
+  catch (x) { if (x.code) return gate(x); g.row.style.transform = ''; g.w.classList.remove('ok'); toast(x.message); }
+};
+app.addEventListener('pointerup', swEnd); app.addEventListener('pointercancel', swEnd);
+// laptop, full effects: the cat follows the pointer, tiles and books tilt, the opening picture has depth
+let PT = 0;
+document.addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse' || document.body.dataset.fx !== '2' || PT) return;
+  PT = requestAnimationFrame(() => {
+    PT = 0; const mid = el => { const b = el.getBoundingClientRect(); return [(e.clientX - b.left) / b.width - .5, (e.clientY - b.top) / b.height - .5]; }, cl = (v, m) => Math.max(-m, Math.min(m, v));
+    const pu = $('.pu', CAT); if (pu && CAT.isConnected) { const [x, y] = mid(CAT); pu.setAttribute('transform', `translate(${cl(x * 1.2, 2.4)} ${cl(y * 1.2, 1.8)})`); }
+    const tile = e.target.closest && e.target.closest('.st .card'); $$('.st .card').forEach(el => { if (el !== tile) { el.style.removeProperty('--rx'); el.style.removeProperty('--ry'); } });
+    if (tile) { const [x, y] = mid(tile); tile.style.setProperty('--rx', -y * 16 + 'deg'); tile.style.setProperty('--ry', x * 20 + 'deg'); }
+    const bk = $('.sh .b3 .in'); if (bk) { const [x, y] = mid(bk); bk.style.setProperty('--ry', cl(-26 + x * 14, 60) + 'deg'); bk.style.setProperty('--rx', cl(-y * 8, 18) + 'deg'); }
+    $$('.scene .px').forEach(el => { el.style.transform = `translate(${(e.clientX / innerWidth - .5) * el.dataset.p}px,${(e.clientY / innerHeight - .5) * el.dataset.p / 2}px)`; });
+  });
+});
+addEventListener('resize', () => FX.set());
 app.addEventListener('input', e => { if (e.target.id === 'q') { S.q = e.target.value; S.n = 40; $('#list').innerHTML = listHtml(tab(S.v.slice(2))); } });
 app.addEventListener('change', e => { if (e.target.id === 'rk') $('#rml').style.display = e.target.value === 'y' ? 'none' : ''; if (e.target.id === 'ay') $('#aout').innerHTML = ''; });
 app.addEventListener('submit', async e => {
@@ -455,5 +611,5 @@ app.addEventListener('submit', async e => {
     } catch (x) { er.textContent = x.message; }
   });
 });
-theme(BOOT.theme); introView(); load(true);
+S.woke = 0; theme(BOOT.theme); introView(); load(true);
 </script></body></html>
