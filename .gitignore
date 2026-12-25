@@ -1,4 +1,4 @@
-# Version 1.1 - local files that must never be uploaded
+# Version 1.1.1 - local files that must never be uploaded
 .clasp.json
 .clasprc.json
 node_modules/

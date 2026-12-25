@@ -1,4 +1,4 @@
-/** Version 1.1 - LoanFlow: the Loan-Return pattern (library, tool rental, ...). Any package with flow.type 'LOAN' uses it.
+/** Version 1.1.1 - LoanFlow: the Loan-Return pattern (library, tool rental, ...). Any package with flow.type 'LOAN' uses it.
  *  c = the names of the tables and fields, written in the package. Other patterns (Stock In-Out, Order Status, Daily Log)
  *  can be added the same way: a new entry in FLOWS with the same functions.
  */

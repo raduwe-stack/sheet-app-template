@@ -1,4 +1,4 @@
-/** Version 1.1 - Package LIBRARY: starting tables, fields, rules and sample data for a small library.
+/** Version 1.1.1 - Package LIBRARY: starting tables, fields, rules and sample data for a small library.
  *  A package is only a description. The Loan-Return rules live in LoanFlow.js and are shared by every package
  *  with the same pattern (for example tool rental). To add a package, copy this file, change it, and give it a new name.
  */

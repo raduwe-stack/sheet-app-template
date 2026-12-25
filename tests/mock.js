@@ -1,4 +1,4 @@
-// Version 1.1 - a small stand-in for Google Apps Script, so the code can be tested on a computer or in a browser page
+// Version 1.1.1 - a small stand-in for Google Apps Script, so the code can be tested on a computer or in a browser page
 (function (g) {
   const parts = (d, z) => { const o = {}; new Intl.DateTimeFormat('en-GB', { timeZone: z, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' }).formatToParts(d).forEach(p => { o[p.type] = p.value; }); return o; };
   let NOW = null, id = 0, COPIES = [];

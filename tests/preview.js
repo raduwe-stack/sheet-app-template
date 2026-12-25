@@ -1,4 +1,4 @@
-// Version 1.1 - builds tests/preview.html: the whole app running in one browser page on simulated Google services.
+// Version 1.1.1 - builds tests/preview.html: the whole app running in one browser page on simulated Google services.
 // Run: node tests/preview.js   then open tests/preview.html
 const fs = require('fs'), path = require('path'), dir = path.join(__dirname, '../apps-script'), rd = f => fs.readFileSync(path.join(dir, f), 'utf8');
 const js = fs.readFileSync(path.join(__dirname, 'mock.js'), 'utf8') + ';(function(){' + ['Text', 'Access', 'Config', 'Core', 'LoanFlow', 'Package_Library', 'Reports'].map(f => rd(f + '.js')).join('\n') +

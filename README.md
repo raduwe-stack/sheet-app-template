@@ -1,4 +1,4 @@
-# Sheet App Template (Version 1.1)
+# Sheet App Template (Version 1.1.1)
 
 **Turn a Google Sheet into a polished app for your small business. No server, no monthly fee, no coding.**
 
