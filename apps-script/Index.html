@@ -1,0 +1,459 @@
+<!-- Version 1.0 - Index: the app page (phone and laptop), served by doGet() in Config.js -->
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&display=swap">
+<style>
+/* ---------- colors: one block per theme ---------- */
+:root{--m:#96452A;--m2:#B55C3D;--a:#F4CF94;--d:#4B2010;--b:#FCF3EC;--c:#FFFFFF;--ink:#38221A;--mu:#7D645A;--ln:#F0DDD1;--h:#96452A;--wall:#F3D8C6;--s1:#B55C3D;--s2:#3D5A66;--s3:#E9B667;--s4:#7A3420;--s5:#FBEBDD;--ok:#2B7350;--okb:#E0F0E6;--bad:#9C1048;--badb:#FBE1EA;--dot:#9C1048}
+[data-t=Walnut]{--m:#50311F;--m2:#6E4630;--a:#E5B45C;--d:#33200F;--b:#F8F1E5;--c:#FFFDF9;--ink:#2C2019;--mu:#75655A;--ln:#E9DCCB;--h:#50311F;--wall:#EAD8BD;--s1:#8C3B2A;--s2:#3F6660;--s3:#D49A3E;--s4:#6E4630;--s5:#EFE0C6;--bad:#B02A2A;--badb:#FBE6E3;--dot:#BC2B2B}
+[data-t=Ink]{--m:#26231F;--m2:#45403A;--a:#F2C838;--d:#26231F;--b:#F7F5EF;--c:#FFFFFF;--ink:#26231F;--mu:#68635B;--ln:#E4E0D6;--h:#26231F;--wall:#E6E2D6;--s1:#45403A;--s2:#A9A294;--s3:#F2C838;--s4:#7A7366;--s5:#FFFFFF;--bad:#B02A2A;--badb:#FBE6E3;--dot:#BC2B2B}
+[data-m=dark]{--b:#1D1310;--c:#2D1F1A;--ink:#F5EBDD;--mu:#C0AC9F;--ln:#4A332B;--h:#F4CF94;--wall:#3A241B;--ok:#7FD3A6;--okb:#1E3A2C;--bad:#FF9DBD;--badb:#521A31}
+[data-t=Walnut][data-m=dark]{--b:#1B1410;--c:#292019;--ln:#43342A;--h:#F0C67C;--wall:#33251B;--bad:#FF9A8C;--badb:#4A221E}
+[data-t=Ink][data-m=dark]{--b:#141312;--c:#211F1D;--ln:#393632;--mu:#B3ADA2;--h:#F2C838;--wall:#2B2825;--bad:#FF9A8C;--badb:#4A221E}
+/* ---------- base ---------- */
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}body{margin:0;background:var(--b);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+body[data-m=dark]{color-scheme:dark}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;min-height:44px;padding:0 6px}button:disabled{cursor:default;opacity:.6}
+h1,h2,h3,.num{font-family:Literata,Georgia,serif;color:var(--h);line-height:1.15;margin:0;font-weight:700}
+:focus-visible{outline:3px solid var(--a);outline-offset:2px}p{margin:0}a{color:var(--h)}.mu{color:var(--mu);font-size:14px}.row .pre{display:block}.nb{white-space:nowrap}.pre{white-space:pre-line;overflow-wrap:anywhere}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#app{min-height:100%;display:flex;flex-direction:column}
+/* ---------- opening and registration ---------- */
+.intro{flex:1;min-height:100vh;background:var(--m);color:#fff;display:grid;place-content:center;justify-items:center;gap:18px;text-align:center;padding:24px}
+.intro h1{color:#fff;font-size:38px;animation:up .6s 1.1s both}.intro p{animation:up .6s 1.3s both}
+.intro .bk{animation:drop .5s calc(var(--n)*.12s) cubic-bezier(.2,.9,.3,1.2) both}
+.wait{width:150px;height:4px;border-radius:3px;overflow:hidden;background:rgba(255,255,255,.2);animation:fd .4s 2.2s both}.wait::after{content:'';display:block;height:100%;width:40%;background:var(--a);border-radius:3px;animation:run 1.2s ease-in-out infinite}
+@keyframes drop{from{transform:translateY(-90px);opacity:0}}@keyframes up{from{transform:translateY(14px);opacity:0}}@keyframes run{from{transform:translateX(-100%)}to{transform:translateX(260%)}}@keyframes fd{from{opacity:0}}
+.reg{flex:1;display:flex;flex-direction:column;min-height:100vh}.scene{flex:1;min-height:300px;background:var(--wall);display:block;width:100%}
+.pane{background:var(--c);border-radius:26px 26px 0 0;margin-top:-26px;padding:26px 22px max(22px,env(safe-area-inset-bottom));position:relative;animation:up .5s both;display:grid;gap:12px}.pane h1{font-size:30px}
+.slide{animation:slide 6s ease-in-out infinite}@keyframes slide{0%,12%{transform:translateY(-74px);opacity:0}30%,86%{transform:none;opacity:1}100%{transform:none;opacity:0}}
+.tail{transform-box:fill-box;transform-origin:0% 100%;animation:tail 3.4s ease-in-out infinite}@keyframes tail{50%{transform:rotate(9deg)}}
+.breath{transform-box:fill-box;transform-origin:50% 100%;animation:br 3.4s ease-in-out infinite}@keyframes br{50%{transform:scaleY(1.035)}}
+.lamp{transform-origin:270px 0;animation:sway 7s ease-in-out infinite}@keyframes sway{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
+/* ---------- forms ---------- */
+label,.lb{font-weight:600;font-size:14px;display:grid;gap:6px}.lb{margin-bottom:6px}
+input,select,textarea{height:48px;border:1.5px solid var(--ln);border-radius:13px;background:var(--b);padding:0 14px;width:100%;font-weight:400;font-size:16px}textarea{height:92px;padding:11px 14px;resize:vertical}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--m);flex:none;padding:0}
+.go{background:var(--m);color:#fff;border-radius:14px;min-height:50px;font-weight:600;padding:0 18px;display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .12s;text-decoration:none}.go:active,.fab:active{transform:scale(.97)}
+[data-m=dark] .go{background:var(--a);color:var(--d)}.alt{border:1.5px solid var(--ln);border-radius:14px;min-height:50px;padding:0 16px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;text-decoration:none;color:inherit}
+.red{color:var(--bad)}.err{color:var(--bad);font-size:14px;white-space:pre-line}.err:empty{display:none}
+.shake{animation:sh .4s}@keyframes sh{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}.shake input,.shake select,.shake textarea,.shake .pick{border-color:var(--bad)}
+.spin{width:18px;height:18px;border:2.5px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .7s linear infinite}@keyframes sp{to{transform:rotate(1turn)}}
+.chk{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:400;min-height:44px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.sum{background:var(--b);border-radius:13px;padding:11px 14px}
+/* ---------- page ---------- */
+.page{flex:1;display:flex;flex-direction:column}
+header{background:var(--m);color:#fff;padding:max(12px,env(safe-area-inset-top)) 18px 40px;position:relative}
+header::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:24px;background:var(--b);border-radius:26px 26px 0 0}
+header .r{display:flex;align-items:center;gap:8px}header h1{color:#fff;font-size:28px;margin-top:8px;overflow-wrap:anywhere}
+header .b{flex:1;display:flex;gap:9px;align-items:center;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}header .b svg{color:var(--a)}
+header button{width:44px;padding:0;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center}
+main{padding:2px 16px 120px;display:grid;gap:14px;align-content:start;flex:1;animation:up .35s both;width:100%;max-width:1100px}
+.card{background:var(--c);border:1px solid var(--ln);border-radius:20px;padding:16px}.card h2{font-size:19px;margin-bottom:8px}.li{padding-block:6px}
+.st{display:grid;grid-template-columns:1fr 1fr;gap:12px}.st .card{text-align:left;padding:14px 16px}.st .num{font-size:34px;display:block}.st .hot{background:var(--badb);border-color:transparent}.hot .num,.hot .mu{color:var(--bad)}
+.row{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:10px 0;border-top:1px solid var(--ln);border-radius:0}.row:first-child,h2+.row{border-top:0}.row>div{flex:1}.row b{display:block;line-height:1.25;overflow-wrap:anywhere}
+.cv{width:44px;height:62px;border-radius:3px 6px 6px 3px;flex:none;box-shadow:inset 5px 0 0 rgba(0,0,0,.18),0 0 0 1px var(--ln);display:grid;place-items:center;font:700 17px Literata,Georgia,serif;padding-left:5px}.cv.o{height:44px;border-radius:50%;box-shadow:none;padding:0}
+.tag{font-size:13px;font-weight:600;border-radius:9px;padding:4px 9px;background:var(--okb);color:var(--ok);white-space:nowrap;flex:none}.tag.x{background:var(--badb);color:var(--bad)}.tag.n{background:var(--ln);color:var(--ink)}
+.bar{height:10px;border-radius:6px;background:var(--ln);overflow:hidden;margin-top:5px}.bar i{display:block;height:100%;background:var(--m2);border-radius:6px;transform-origin:0 0;animation:gr .7s both}[data-m=dark] .bar i{background:var(--a)}@keyframes gr{from{transform:scaleX(0)}}
+.tools{display:flex;gap:10px}.tools .go{flex:none;min-height:48px}
+.chips{display:flex;gap:8px;overflow-x:auto;margin-inline:-16px;padding:3px 16px;scrollbar-width:none}.chips button{flex:none;border:1.5px solid var(--ln);background:var(--c);border-radius:22px;padding:0 15px;white-space:nowrap;font-size:14px}.chips [aria-pressed=true]{background:var(--m);color:#fff;border-color:var(--m)}
+nav{position:sticky;bottom:0;z-index:10;background:var(--c);border-top:1px solid var(--ln);display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);padding:6px 4px max(6px,env(safe-area-inset-bottom))}
+nav button{display:grid;justify-items:center;gap:1px;font-size:13px;color:var(--mu);position:relative;padding:4px 0;white-space:nowrap;overflow:hidden}nav [aria-current]{color:var(--h);font-weight:700}
+nav .fab{width:60px;height:60px;border-radius:50%;background:var(--a);color:var(--d);margin:-26px auto 0;place-content:center;box-shadow:0 0 0 6px var(--b);transition:transform .12s;overflow:visible}
+.bd{background:var(--dot);color:#fff;border-radius:10px;font-size:12px;font-weight:700;min-width:19px;padding:0 5px;line-height:19px;text-align:center;animation:pop .4s}nav .bd{position:absolute;top:1px;left:calc(50% + 5px)}@keyframes pop{from{transform:scale(0)}60%{transform:scale(1.3)}}
+aside{display:none}.empty{text-align:center;padding:30px 10px;display:grid;gap:12px;justify-items:center}
+.skel{background:linear-gradient(90deg,var(--ln) 25%,var(--c) 50%,var(--ln) 75%);background-size:300% 100%;animation:shi 1.2s linear infinite;border-radius:14px;height:62px;margin:8px 0}@keyframes shi{from{background-position:100% 0}to{background-position:0 0}}
+.kv{display:grid;grid-template-columns:minmax(90px,34%) 1fr;gap:8px 12px;margin:0}.kv dt{color:var(--mu);font-size:14px}.kv dd{margin:0;overflow-wrap:anywhere;white-space:pre-line}
+/* ---------- panels, messages ---------- */
+.ov{position:fixed;inset:0;z-index:40;background:rgba(20,10,4,.5);display:flex;align-items:flex-end;justify-content:center;animation:fd .2s}
+.sh{background:var(--c);width:100%;max-width:520px;max-height:90%;overflow:auto;border-radius:26px 26px 0 0;padding:0 18px max(20px,env(safe-area-inset-bottom));display:grid;gap:13px;align-content:start;animation:rise .32s cubic-bezier(.2,.8,.2,1);transition:transform .2s;overscroll-behavior:contain}@keyframes rise{from{transform:translateY(100%)}}
+.grab{height:30px;display:grid;place-items:center;touch-action:none;cursor:grab;position:sticky;top:0;background:var(--c);z-index:1}.grab::after{content:'';width:54px;height:6px;border-radius:4px;background:var(--ln)}.sh h2{font-size:24px;overflow-wrap:anywhere}
+.pick{max-height:236px;overflow:auto;border:1.5px solid var(--ln);border-radius:13px;padding:0 12px;margin-top:8px}.pick .row{font-size:15px;min-height:46px;padding:7px 0}.pick .on{font-weight:700}
+.sel{display:flex;flex-wrap:wrap;gap:8px}.sel:not(:empty){margin-bottom:8px}.sel button{background:var(--a);color:var(--d);border-radius:12px;padding:4px 12px;font-size:14px;font-weight:600;text-align:left}
+.done{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(20,10,4,.4);animation:fd .2s}.done div{background:var(--c);border-radius:24px;padding:26px 32px;display:grid;justify-items:center;gap:10px;text-align:center;max-width:290px;animation:pp .3s}@keyframes pp{from{transform:scale(.85)}}
+.done svg{width:74px;fill:none;stroke:var(--ok);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.done circle{stroke-dasharray:166;animation:dr .5s both}.done path{stroke-dasharray:48;animation:dp .3s .45s both}@keyframes dr{from{stroke-dashoffset:166}}@keyframes dp{from{stroke-dashoffset:48}}
+.toast{position:fixed;z-index:50;left:50%;bottom:100px;transform:translateX(-50%);width:min(440px,calc(100% - 32px));background:#2A1D15;color:#fff;border-radius:14px;padding:8px 8px 8px 16px;display:flex;align-items:center;gap:10px;overflow:hidden;min-height:56px}.toast span{flex:1;white-space:pre-line}.toast button{color:#F4CF94;font-weight:700;padding:0 14px}.toast i{position:absolute;left:0;bottom:0;height:4px;width:100%;background:#F4CF94;transform-origin:0 0;animation:sk 5s linear both}@keyframes sk{to{transform:scaleX(0)}}
+/* ---------- laptop ---------- */
+@media(min-width:960px){
+#app.in{display:grid;grid-template-columns:248px minmax(0,1fr)}nav{display:none}
+aside{display:flex;flex-direction:column;gap:4px;background:var(--c);border-right:1px solid var(--ln);padding:18px 14px;position:sticky;top:0;height:100vh;overflow:auto}
+aside h3{display:flex;gap:10px;align-items:center;padding:4px 10px 14px;font-size:20px;overflow-wrap:anywhere}aside button{display:flex;align-items:center;gap:12px;padding:0 12px;border-radius:13px;text-align:left;transition:background .15s}aside button:hover{background:var(--b)}
+aside .bd{margin-left:auto}aside [aria-current]{background:var(--m)!important;color:#fff;font-weight:600}aside .go{justify-content:center;margin-bottom:10px}aside hr{border:0;border-top:1px solid var(--ln);width:100%;margin:8px 0}
+header{padding:22px 32px 48px}header .b{visibility:hidden}header .r{position:absolute;right:28px;top:20px}header .b{display:none}header h1{font-size:34px;margin:0 110px 0 0}
+main{padding:4px 32px 48px}.st{grid-template-columns:repeat(4,1fr)}.wide{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.chips{margin-inline:0;padding-inline:3px;flex-wrap:wrap}
+.li.g{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}.li.g .row{border-top:0;border-bottom:1px solid var(--ln)}.li.g .empty{grid-column:1/-1}
+main .row[data-r]:hover b{text-decoration:underline}
+.ov{align-items:center}.sh{border-radius:26px;max-width:560px;max-height:86%;animation:pp .22s}.grab{height:18px;cursor:default}.grab::after{display:none}.toast{bottom:28px}
+.reg{flex-direction:row}.scene{height:100vh;flex:1.4}.pane{flex:1;margin:0;border-radius:0;align-content:center;padding:40px}
+}
+.wide{display:grid;gap:14px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="app"></div>
+<script>const BOOT = <?!= BOOT ?>;</script>
+<script>
+'use strict';
+const TEXT = BOOT.text;
+function tr(k, ...a) { return String(TEXT[k] || k).replace(/\{(\d)\}/g, (m, i) => a[i] === undefined ? m : a[i]); }
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], app = $('#app');
+const esc = s => String(s === undefined || s === null ? '' : s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'), T = (...a) => esc(tr(...a));
+const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } } };
+const quiet = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+// ---------- icons ----------
+const ICON = { home: '<path d="M3 11l9-8 9 8M5 10v10h14V10"/>', book: '<path d="M4 5a2 2 0 012-2h14v15H6a2 2 0 00-2 2zM4 20a2 2 0 002 1h14v-3"/>', plus: '<path d="M12 5v14M5 12h14"/>', loan: '<path d="M4 8h13l-3-4M20 16H7l3 4"/>', more: '<path d="M4 6h16M4 12h16M4 18h16"/>', back: '<path d="M15 5l-7 7 7 7"/>', refresh: '<path d="M20 11a8 8 0 10-2.300 5.700M20 4v7h-7"/>',
+  moon: '<path d="M20 14A8 8 0 1110 4a6.500 6.500 0 0010 10z"/>', sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500L19 19M5 19l1.500-1.500M17.500 6.500L19 5"/>', users: '<circle cx="9" cy="8" r="3.500"/><path d="M2 20c0-3.500 3-5.500 7-5.500s7 2 7 5.500M16 4.500a3.500 3.500 0 010 7M22 20c0-2.600-1.700-4.400-4.200-5"/>',
+  chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', phone: '<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/>', gear: '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>', info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.500v.5"/>',
+  box: '<path d="M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/>', tag: '<path d="M3 3h9l9 9-9 9-9-9z"/><circle cx="7.500" cy="7.500" r="1"/>', list: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>', tool: '<path d="M14 6a4 4 0 005 5l-9 9a3 3 0 01-4-4l9-9"/><path d="M15 3l-1 3"/>', cart: '<path d="M2 3h3l3 12h10l3-8H6"/><circle cx="9" cy="20" r="1.500"/><circle cx="17" cy="20" r="1.500"/>', money: '<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.500"/>', calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>', note: '<path d="M5 3h10l4 4v14H5zM8 11h8M8 15h6"/>', truck: '<path d="M1 6h13v10H1zM14 9h4l3 3v4h-7"/><circle cx="5.500" cy="17.500" r="2"/><circle cx="17.500" cy="17.500" r="2"/>', file: '<path d="M4 4h16v5H4zM6 9v11h12V9M10 13h4"/>' };
+const ic = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICON[n] || ICON.list}</svg>`;
+
+// ---------- pictures: one opening and one scene per package ----------
+const PICS = { library: {
+  intro: () => `<svg width="180" height="116" viewBox="0 0 180 116" aria-hidden="true">${[[20, 20, 66, 5], [43, 24, 80, 3], [70, 16, 58, 1], [89, 26, 88, 5], [118, 18, 70, 3], [139, 22, 62, 2]].map(([x, w, h, c], i) => `<rect class="bk" style="--n:${i}" x="${x}" y="${104 - h}" width="${w}" height="${h}" rx="3" fill="${c === 5 ? '#FBF3E2' : c === 3 ? 'var(--a)' : c === 1 ? 'var(--m2)' : 'var(--s2)'}"/>`).join('')}<rect x="6" y="104" width="168" height="8" rx="4" fill="#fff"/></svg>`,
+  scene: () => {
+    const shelf = (y, seed, gap) => { let x = -6, o = '', i = 0; while (x < 400) { const w = 13 + (seed * 7 + i * 11) % 14, h = 52 + (seed * 13 + i * 17) % 24; if (!(gap && x > 120 && x < 150)) o += `<rect x="${x}" y="${y - h}" width="${w}" height="${h}" rx="2" fill="var(--s${1 + (i * 3 + seed) % 5})"/><rect x="${x}" y="${y - h + 9}" width="${w}" height="4" fill="#fff" opacity=".28"/>`; x += w + 1.5; i++; } return o + `<rect x="0" y="${y}" width="400" height="11" fill="var(--m)"/><rect x="0" y="${y + 11}" width="400" height="5" opacity=".16"/>`; };
+    return `<svg class="scene" viewBox="0 0 390 400" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Bookshelves, a reading lamp and a cat asleep on a stack of books"><g>${shelf(92, 1)}${shelf(190, 4, 1)}</g><g class="slide"><rect x="126" y="122" width="19" height="68" rx="2" fill="var(--a)"/><rect x="126" y="133" width="19" height="5" fill="#fff" opacity=".5"/></g><g class="lamp"><path d="M270 0V212" stroke="var(--m)" stroke-width="4"/><path d="M234 250L150 400H390L306 250z" fill="#FFE9A8" opacity=".38"/><path d="M230 250q4-40 40-40t40 40z" fill="var(--m2)"/><ellipse cx="270" cy="251" rx="22" ry="6" fill="#FFF2C4"/></g><rect y="362" width="390" height="40" fill="var(--m2)"/><rect y="362" width="390" height="6" fill="#fff" opacity=".16"/><rect x="186" y="342" width="156" height="20" rx="4" fill="var(--s1)"/><rect x="200" y="346" width="138" height="12" fill="#FBF3E2"/><rect x="198" y="322" width="138" height="20" rx="4" fill="var(--s2)"/><rect x="198" y="326" width="126" height="12" fill="#FBF3E2"/><g fill="#3B2C24"><path class="tail" d="M308 316q34-4 28-30q-2-9-9-6q3 20-22 22z"/><ellipse class="breath" cx="266" cy="300" rx="52" ry="23"/><circle cx="222" cy="296" r="19"/><path d="M206 288l1-20 14 10zM238 288l1-20-14 10z"/></g><path d="M211 298q4 4 8 0M225 298q4 4 8 0" stroke="#F6DFC0" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M60 362q-14 0-16-36h52q-2 36-16 36z" fill="var(--s3)"/><path d="M70 328q-34-14-32-52q30 10 32 52q-2-46 24-62q14 34-24 62" fill="#5E7F55"/></svg>`;
+  } } };
+const pic = PICS[BOOT.scene] || PICS.library;
+
+// ---------- state and calls to the server ----------
+const S = { d: null, me: null, v: 'home', q: '', chip: '', n: 40, hide: {}, x: {} };
+const did = () => { let d = store.get('sat_device'); if (!d) { d = Array.from(crypto.getRandomValues(new Uint8Array(20)), b => b.toString(16).padStart(2, '0')).join(''); if (!store.set('sat_device', d)) return ''; } return d; };
+const kind = () => { const u = navigator.userAgent, o = /iPhone|iPad/.test(u) ? 'iPhone/iPad' : /Android/.test(u) ? 'Android' : /Windows/.test(u) ? 'Windows' : /Mac/.test(u) ? 'Mac' : /CrOS/.test(u) ? 'Chromebook' : 'Other'; return o + ' ' + (/Edg/.test(u) ? 'Edge' : /Firefox/.test(u) ? 'Firefox' : /SamsungBrowser/.test(u) ? 'Samsung' : /Chrome|CriOS/.test(u) ? 'Chrome' : /Safari/.test(u) ? 'Safari' : 'Browser'); };
+async function run(fn, arg) {
+  const s = await new Promise((ok, no) => google.script.run.withSuccessHandler(ok).withFailureHandler(() => no(new Error(tr('No connection. Check the internet and try again.')))).api(JSON.stringify({ fn, arg, did: did(), kind: kind() })));
+  const r = JSON.parse(s);
+  if (r.me !== undefined) S.me = r.me;
+  if (!r.ok) { const e = new Error(r.error); e.code = r.code; throw e; }
+  return r.data;
+}
+function take(d) { S.d = d; theme(d.settings.theme); document.title = d.settings.appName; }
+async function load(first) {
+  try { take(await run('load')); if (first) await S.intro; draw(first); (S.d.warn || []).forEach(w => toast(w)); return true; }
+  catch (e) { if (first) await S.intro; if (e.code || first) gate(e); else toast(e.message); return false; }
+}
+function gate(e) { if (e.code === 'REGISTER') return regView(); close(); app.className = ''; app.innerHTML = `<div class="reg">${pic.scene()}<div class="pane"><h1>${T(e.code === 'WAIT' ? 'Almost there' : e.code === 'BLOCKED' ? 'No access' : 'Something went wrong')}</h1><p class="pre">${esc(e.message)}</p><button class="go" id="again">${ic('refresh')}${T('Try again')}</button></div></div>`; $('#again').onclick = ev => busy(ev.target.closest('button'), () => load(true)); }
+
+// ---------- look ----------
+let dark = store.get('sat_dark') === null ? matchMedia('(prefers-color-scheme:dark)').matches : store.get('sat_dark') === '1';
+function theme(t) { document.body.dataset.t = t || BOOT.theme; document.body.dataset.m = dark ? 'dark' : 'light'; }
+
+// ---------- values ----------
+const cfg = () => S.d.settings, tab = k => S.d.tables.find(t => t.key === k), fld = (t, k) => t.fields.find(f => f.key === k);
+const recs = k => (S.d.data[k] || []).filter(r => !S.hide[k + '|' + r.code]), rec = (k, c) => (S.d.data[k] || []).find(r => r.code === String(c));
+const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const isD = v => /^\d{4}-\d\d-\d\d$/.test(v), dno = v => { const p = v.split('-'); return Math.round(Date.UTC(p[0], p[1] - 1, p[2]) / 864e5); }, addD = (v, n) => new Date((dno(v) + n) * 864e5).toISOString().slice(0, 10);
+const fd = v => { if (!isD(String(v))) return String(v); const p = v.split('-'); return +p[2] + ' ' + tr(MON[p[1] - 1]).slice(0, 3) + (p[0] === S.d.today.slice(0, 4) ? '' : ' ' + p[0]); };
+const num = n => { const dot = cfg().numberStyle === 'Dot', p = String(Math.round(Math.abs(n) * 100) / 100).split('.'); return (n < 0 ? '-' : '') + p[0].replace(/\B(?=(\d{3})+$)/g, dot ? '.' : ',') + (p[1] ? (dot ? ',' : '.') + p[1] : ''); }, money = n => cfg().currency + num(n || 0);
+const F = () => S.d.flow, isFlow = k => F() && F().table === k;
+function val(t, f, r) {
+  const v = r[f.key];
+  if (v === undefined || v === '') return '';
+  if (f.type === 'Reference') { const o = rec(f.ref, v); return o ? name(tab(f.ref), o) : v; }
+  if (f.type === 'Date') return fd(v);
+  if (isFlow(t.key) && f.key === F().status) return tr(v);
+  if (isFlow(t.key) && f.key === F().fine) return money(v);
+  return typeof v === 'number' ? num(v) : v;
+}
+function name(t, r) { const f = t.fields[0]; if (!f) return r.code; if (f.type === 'Reference') return r.code; return String(val(t, f, r) || r.code); }
+const count = (n, a, b) => tr(n === 1 ? a : b, num(n));
+const colour = s => { let h = 7; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h % 5; };
+const cover = (t, r) => { const n = colour(r.code), nm = name(t, r); return `<span class="cv ${t.icon === 'book' ? '' : 'o'}" style="background:var(--s${n + 1});color:${n === 4 || n === 2 || (n === 1 && document.body.dataset.t === 'Ink') ? '#33200F' : '#fff'}" aria-hidden="true">${esc((nm.replace(/^(The|A|An) /, '')[0] || '?').toUpperCase())}</span>`; };
+
+// ---------- rows ----------
+const openL = r => !r[F().back], loans = () => recs(F().table), late = () => loans().filter(r => openL(r) && r._late);
+function row(t, r) {
+  if (isFlow(t.key)) {
+    const c = F(), it = rec(c.items, r[c.item]), o = openL(r), n = r._late, fine = r[c.fine] || 0;
+    const tag = o ? n ? ['x', count(n, '{0} day late', '{0} days late')] : ['', tr('Borrowed')] : fine ? [r[c.paid] === 'Yes' ? 'n' : 'x', money(fine)] : ['n', tr('Returned')];
+    return `<button class="row" data-r="${esc(t.key + '|' + r.code)}">${cover(tab(c.items), it || { code: r[c.item] })}<div><b>${esc(val(t, fld(t, c.item), r))}</b><span class="mu">${esc(val(t, fld(t, c.person), r))}<br>${o ? T('due {0}', fd(r[c.due])) : T('returned {0}', fd(r[c.back]))}</span></div><span class="tag ${tag[0]}">${esc(tag[1])}</span></button>`;
+  }
+  const more = t.fields.slice(1).filter(f => f.list).map(f => val(t, f, r)).filter(String).slice(0, 3), free = F() && F().items === t.key && r._free !== undefined;
+  const has = F() && F().people === t.key ? loans().filter(l => openL(l) && l[F().person] === r.code).length : 0;
+  return `<button class="row" data-r="${esc(t.key + '|' + r.code)}">${cover(t, r)}<div><b>${esc(name(t, r))}</b><span class="mu">${more.map(x => esc(x) + ' · ').join('')}<span class="nb">${esc(r.code)}</span></span></div>${free ? `<span class="tag ${r._free ? '' : 'x'}">${r._free ? T('{0} of {1}', num(r._free), num(r[F().qty] || 0)) : T('None left')}</span>` : has ? `<span class="tag n">${T('{0} on loan', has)}</span>` : ''}</button>`;
+}
+const find = (t, r, q) => !q || (r.code + ' ' + t.fields.map(f => val(t, f, r)).join(' ')).toLowerCase().includes(q);
+function listOf(t) {
+  const q = S.q.trim().toLowerCase(), c = F(), ch = t.fields.find(f => f.type === 'Choice');
+  let a = recs(t.key).filter(r => find(t, r, q));
+  if (isFlow(t.key)) {
+    const by = S.chip || 'Active';
+    a = a.filter(r => by === 'Active' ? openL(r) : by === 'Overdue' ? openL(r) && r._late : by === 'Returned' ? !openL(r) : !openL(r) && r[c.fine] && r[c.paid] !== 'Yes');
+    a.sort((x, y) => by === 'Active' || by === 'Overdue' ? (x[c.due] < y[c.due] ? -1 : 1) : (x[c.back] < y[c.back] ? 1 : -1));
+  } else {
+    if (S.chip && ch) a = a.filter(r => r[ch.key] === S.chip);
+    const d = t.type === 'Transactions' && t.fields.find(f => f.type === 'Date');
+    a.sort(d ? (x, y) => String(y[d.key] || '').localeCompare(String(x[d.key] || '')) || y.code.localeCompare(x.code) : (x, y) => name(t, x).localeCompare(name(t, y)));
+  }
+  return a;
+}
+function listHtml(t) {
+  const a = listOf(t), any = recs(t.key).length, edit = S.me.edit;
+  if (!a.length) return `<div class="empty"><h3>${any ? T('Nothing found') : T('Nothing here yet')}</h3><p class="mu">${any ? T('Try another word or filter.') : edit ? T('Add the first one with the button above, or paste many rows into the spreadsheet.') : T('Records will show up here.')}</p></div>`;
+  return a.slice(0, S.n).map(r => row(t, r)).join('') + (a.length > S.n ? `<div class="empty"><button class="alt" data-a="more">${T('Show more ({0})', num(a.length - S.n))}</button></div>` : '');
+}
+
+// ---------- pages ----------
+const VIEW = {
+  home() {
+    const c = F();
+    if (!S.d.tables.some(t => recs(t.key).length)) return `<section class="card empty"><h2>${T('Welcome to {0}', cfg().appName)}</h2><p>${S.me.edit ? T('Your app is ready. Add your first record, or look around with sample data first.') : T('Records will show up here.')}</p>${S.me.edit ? `<button class="go" data-a="add" data-k="${esc(S.d.tables[0].key)}">${ic('plus')}${T('Add to {0}', S.d.tables[0].name)}</button>` : ''}${S.me.master ? `<button class="alt" data-a="sample">${T('Load sample data')}</button>` : ''}</section>`;
+    const tiles = c ? [[tab(c.items).name, recs(c.items).reduce((s, r) => s + (+r[c.qty] || 0), 0), 't:' + c.items], [tr('On loan'), loans().filter(openL).length, 't:' + c.table], [tr('Overdue'), late().length, 't:' + c.table, 'Overdue'], [tab(c.people).name, recs(c.people).length, 't:' + c.people]]
+      : S.d.tables.slice(0, 4).map(t => [t.name, recs(t.key).length, 't:' + t.key]);
+    let h = `<div class="st">${tiles.map(x => `<button class="card ${x[3] && x[1] ? 'hot' : ''}" data-v="${esc(x[2])}" data-c="${x[3] || ''}"><span class="num" data-n="${x[1]}">${num(x[1])}</span><span class="mu">${esc(x[0])}</span></button>`).join('')}</div><div class="wide">`;
+    if (c) {
+      const t = tab(c.table), soon = loans().filter(r => openL(r) && !r._late && dno(r[c.due]) - dno(S.d.today) <= 2), a = [...late().sort((x, y) => y._late - x._late), ...soon.sort((x, y) => x[c.due] < y[c.due] ? -1 : 1)], y = S.d.today.slice(0, 4), m = {};
+      h += `<section class="card"><h2>${T('Needs attention')}</h2>${a.slice(0, 6).map(r => row(t, r)).join('') || `<p class="mu">${T('Nothing is late or due in the next two days.')}</p>`}</section>`;
+      loans().forEach(r => { if (String(r[c.from]).startsWith(y)) m[r[c.item]] = (m[r[c.item]] || 0) + 1; });
+      const top = Object.entries(m).sort((p, q) => q[1] - p[1]).slice(0, 5);
+      h += `<section class="card"><h2>${T('Most borrowed in {0}', y)}</h2>${top.map(([k, n]) => `<div style="padding:7px 0"><div style="display:flex;justify-content:space-between;gap:10px"><b>${esc(name(tab(c.items), rec(c.items, k) || { code: k }))}</b><span>${num(n)}</span></div><div class="bar"><i style="width:${n / top[0][1] * 100}%"></i></div></div>`).join('') || `<p class="mu">${T('No loans yet this year.')}</p>`}</section>`;
+    } else S.d.tables.slice(0, 2).forEach(t => { h += `<section class="card"><h2>${esc(t.name)}</h2>${recs(t.key).slice(-5).reverse().map(r => row(t, r)).join('')}</section>`; });
+    return h + `</div>${S.d.sample ? `<p class="mu" style="text-align:center">${T('You are looking at sample data.')}</p>` : ''}`;
+  },
+  table(t) {
+    const ch = t.fields.find(f => f.type === 'Choice'), c = F(), fl = isFlow(t.key);
+    const chips = fl ? ['Active', 'Overdue', 'Returned', 'Unpaid'].map(x => [x, tr(x)]) : ch ? [['', tr('All')], ...ch.opts.map(x => [x, x])] : [];
+    return `<div class="tools"><input id="q" type="search" placeholder="${T('Search {0}', t.name)}" aria-label="${T('Search {0}', t.name)}" value="${esc(S.q)}">${S.me.edit ? `<button class="go" data-a="add" data-k="${esc(t.key)}">${ic('plus')}${T('Add')}</button>` : ''}</div>${chips.length ? `<div class="chips">${chips.map(([k, n]) => `<button data-chip="${esc(k)}" aria-pressed="${k === (S.chip || (fl ? 'Active' : ''))}">${esc(n)}</button>`).join('')}</div>` : ''}<section class="card li g" id="list">${listHtml(t)}</section>`;
+  },
+  more() {
+    const nav = navT().map(t => t.key), l = [...S.d.tables.filter(t => !nav.includes(t.key)).map(t => ['t:' + t.key, t.icon, t.name, count(recs(t.key).length, '{0} record', '{0} records')]), ...menu()];
+    return `<section class="card li">${l.map(x => `<button class="row" data-v="${esc(x[0])}"><span style="color:var(--h)">${ic(x[1])}</span><div><b>${esc(x[2])}</b><span class="mu">${esc(x[3])}</span></div>${x[0] === 'devices' && S.d.waiting ? `<span class="bd">${S.d.waiting}</span>` : ''}</button>`).join('')}</section>`;
+  },
+  reports() {
+    const y = +S.d.today.slice(0, 4), ys = [0, 1, 2, 3, 4].map(i => y - i);
+    return `<form class="card" id="rep" style="display:grid;gap:13px;max-width:560px"><p>${T('An A4 PDF, ready to print or share.')}</p><label>${T('Type')}<select id="rk"><option value="m">${T('Monthly report')}</option><option value="y">${T('Yearly report')}</option></select></label><div class="two"><label id="rml">${T('Month')}<select id="rm">${MON.map((m, i) => `<option value="${String(i + 1).padStart(2, '0')}" ${i + 1 === +S.d.today.slice(5, 7) ? 'selected' : ''}>${T(m)}</option>`).join('')}</select></label><label>${T('Year')}<select id="ry">${ys.map(v => `<option>${v}</option>`).join('')}</select></label></div><p class="err" aria-live="polite"></p><button class="go">${ic('chart')}${T('Make PDF')}</button><div id="rout"></div></form>`;
+  },
+  history: () => log('history', [0, 1, 2, 3, 4]), accesslog: () => log('accessLog', [0, 3, 4, 2, 1]),
+  devices() {
+    const a = S.x.devices;
+    if (!a) { fetchX('devices'); return skel(); }
+    return `<section class="card"><h2>${T('New devices')}</h2><p class="mu">${cfg().newDevices === 'View only' ? T('Can view right away. Anyone with the link can see your data, except private fields.') : T('Must wait until a master approves them.')} ${T('Change this in Settings.')}</p></section><section class="card li g">${a.map(d => `<button class="row" data-dev="${d.h}"><span class="cv o" style="background:var(--s${colour(d.h) % 4 + 1});color:#fff">${esc(d.name[0].toUpperCase())}</span><div><b>${esc(d.name)}${d.me ? ' (' + T('this device') + ')' : ''}</b><span class="mu">${esc(d.kind)}<br>${T('Last seen {0}', d.last.slice(0, 16))}</span></div><span class="tag ${d.wait || d.blocked ? 'x' : d.master ? '' : 'n'}">${d.wait ? T('Waiting') : d.blocked ? T('Blocked') : d.master ? T('Master') : d.edit ? T('Can edit') : T('View only')}</span></button>`).join('')}</section><button class="alt" data-v="accesslog">${T('Open the access log')}</button>`;
+  },
+  settings() {
+    return `<form class="card" id="setf" style="display:grid;gap:15px;max-width:640px">${S.d.form.map(f => `<label>${T(f.name)}${f.opts ? `<select name="${f.key}">${f.opts.map(o => `<option value="${esc(o)}" ${o === String(cfg()[f.key]) ? 'selected' : ''}>${T(o)}</option>`).join('')}</select>` : `<input name="${f.key}" value="${esc(cfg()[f.key])}" ${f.num ? 'type="number" min="0" step="any" inputmode="decimal"' : 'maxlength="300"'}>`}<span class="mu" style="font-weight:400">${T(f.help)}</span></label>`).join('')}<p class="err" aria-live="polite"></p><button class="go">${T('Save settings')}</button></form>
+    <section class="card" style="display:grid;gap:12px;max-width:640px"><h2 style="margin:0">${T('Tables and fields')}</h2><p>${T('Open the spreadsheet, change the tabs Tables and Fields, then come back and apply. If something is wrong, nothing changes and you will see what to fix.')}</p><div class="two"><a class="alt" href="${esc(S.d.url)}" target="_blank" rel="noopener">${T('Open spreadsheet')}</a><button class="go" data-a="apply">${T('Apply changes')}</button></div><p class="err" id="aerr" aria-live="polite"></p></section>
+    ${S.d.sample ? `<section class="card" style="display:grid;gap:12px;max-width:640px"><h2 style="margin:0">${T('Sample data')}</h2><p>${T('Remove the sample records before you start for real. Your own records stay.')}</p><button class="alt red" data-a="unsample">${T('Remove sample data')}</button></section>` : ''}`;
+  },
+  archive() {
+    const y = +S.d.today.slice(0, 4);
+    return `<form class="card" id="arc" style="display:grid;gap:13px;max-width:600px"><p>${T('Start the new year light: a full copy of the spreadsheet and the yearly report are saved in Google Drive first, then finished records of that year are removed from the app. Lists, open records and unpaid fines stay.')}</p><label>${T('Year')}<select id="ay">${[1, 2, 3, 4].map(i => `<option>${y - i}</option>`).join('')}</select></label><p class="err" aria-live="polite"></p><button class="go">${T('Check this year')}</button><div id="aout" style="display:grid;gap:12px"></div></form>`;
+  },
+  about() {
+    const w = BOOT.help.wa, m = BOOT.help.email;
+    return `<section class="card" style="display:grid;gap:10px;max-width:600px"><h2 style="margin:0">${esc(cfg().appName)}</h2>${cfg().businessName ? `<p>${esc(cfg().businessName)}</p>` : ''}<p class="mu">${T('Version {0}', BOOT.version)}</p><p>${T('All data lives in the Google Drive of the owner of this app.')}</p><p class="mu">${T('This device: {0}', S.me.name)}</p><button class="alt" data-a="rename">${T('Rename this device')}</button></section>${w || m ? `<section class="card" style="display:grid;gap:12px;max-width:600px"><h2 style="margin:0">${T('Need help?')}</h2><p>${T('Stuck, or would you like the app installed for you? Get in touch.')}</p>${w ? `<a class="go" target="_blank" rel="noopener" href="https://wa.me/${esc(w)}">WhatsApp +${esc(w)}</a>` : ''}${m ? `<a class="alt" target="_blank" rel="noopener" href="mailto:${esc(m)}">${esc(m)}</a>` : ''}</section>` : ''}<p class="mu">${T('Made by {0}. Open source, MIT license.', 'raduwe')}</p>`;
+  }
+};
+const TITLE = { home: () => [tr('Good to see you'), new Date(S.d.today + 'T00:00:00Z').getUTCDate() + ' ' + tr(MON[S.d.today.slice(5, 7) - 1]) + ' ' + S.d.today.slice(0, 4)], more: () => [tr('More'), S.me.name], reports: () => [tr('Reports'), tr('Monthly and yearly PDF')], history: () => [tr('History'), tr('Every change, who and when')], accesslog: () => [tr('Access log'), tr('What other devices did')], devices: () => [tr('Devices'), tr('Approve, allow editing, block')], settings: () => [tr('Settings'), tr('Rules, look, tables and fields')], archive: () => [tr('Yearly archive'), tr('Keep the app fast')], about: () => [tr('About'), tr('Version and help')] };
+const menu = () => [S.me.edit && ['reports', 'chart'], ['history', 'clock'], S.me.master && ['devices', 'phone'], S.me.master && ['settings', 'gear'], S.me.master && ['archive', 'file'], ['about', 'info']].filter(Boolean).map(x => [...x, ...TITLE[x[0]]()]);
+// two tables fit in the bottom bar: the main list and the transactions
+const navT = () => { const t = S.d.tables, c = F(), a = c ? [tab(c.items), tab(c.table)] : [t[0], t.find((x, i) => i && x.type === 'Transactions') || t[1]]; return a.filter(Boolean); };
+const skel = () => '<section class="card">' + '<div class="skel"></div>'.repeat(5) + '</section>';
+function log(k, o) {
+  const a = S.x[k];
+  if (!a) { fetchX(k); return skel(); }
+  return `<section class="card li">${a.slice(0, S.n).map(r => `<div class="row"><div><b>${esc(r[o[1]])}</b><span class="pre">${esc(r[o[2]])}</span><span class="mu pre">${r[o[3]] ? esc(r[o[3]]) + '\n' : ''}${esc(r[o[0]].slice(0, 16))} · ${esc(r[o[4]])}</span></div></div>`).join('') || `<div class="empty"><h3>${T('Nothing here yet')}</h3></div>`}${a.length > S.n ? `<div class="empty"><button class="alt" data-a="more">${T('Show more ({0})', num(a.length - S.n))}</button></div>` : ''}</section>`;
+}
+async function fetchX(k) { const v = S.v; try { S.x[k] = await run(k); } catch (e) { return e.code ? gate(e) : toast(e.message); } if (S.v === v) draw(); }
+
+function draw(anim) {
+  if (!S.d) return;
+  if (S.v.startsWith('t:') && !tab(S.v.slice(2))) S.v = 'home';
+  const t = S.v.startsWith('t:') ? tab(S.v.slice(2)) : null, top = t ? [t.name, isFlow(t.key) ? tr('{0} on loan, {1} overdue', num(loans().filter(openL).length), num(late().length)) : count(recs(t.key).length, '{0} record', '{0} records')] : TITLE[S.v](), n = F() ? late().length : 0, nav = navT(), main = ['home', 'more', ...nav.map(x => 't:' + x.key)], edit = S.me.edit;
+  const btn = (v, i, l, b) => `<button data-v="${esc(v)}" ${v === S.v ? 'aria-current="page"' : ''}>${ic(i)}${esc(l)}${b ? `<span class="bd">${b}</span>` : ''}</button>`, badge = k => isFlow(k) ? n : 0;
+  const N = [btn('home', 'home', tr('Home')), ...nav.map(x => btn('t:' + x.key, x.icon, x.name, badge(x.key))), btn('more', 'more', tr('More'), S.d.waiting || 0)];
+  if (edit) N.splice(2, 0, `<button class="fab" data-a="fab" aria-label="${T(F() ? 'New loan' : 'Add')}">${ic('plus')}</button>`);
+  app.className = 'in';
+  app.innerHTML = `<aside><h3>${ic('book')}${esc(cfg().appName)}</h3>${edit ? `<button class="go" data-a="fab">${ic('plus')}${T(F() ? 'New loan' : 'Add')}</button>` : ''}${btn('home', 'home', tr('Home'))}${S.d.tables.map(x => btn('t:' + x.key, x.icon, x.name, badge(x.key))).join('')}<hr>${menu().map(x => btn(x[0], x[1], x[2], x[0] === 'devices' ? S.d.waiting : 0)).join('')}</aside><div class="page"><header><div class="r">${main.includes(S.v) ? '' : `<button data-v="${S.v === 'accesslog' ? 'devices' : 'more'}" aria-label="${T('Back')}">${ic('back')}</button>`}<div class="b">${ic('book')}${esc(cfg().appName)}</div><button data-a="reload" aria-label="${T('Refresh')}">${ic('refresh')}</button><button data-a="dark" aria-label="${T('Light or dark')}">${ic(dark ? 'sun' : 'moon')}</button></div><h1>${esc(top[0])}</h1><p>${esc(top[1])}</p></header><main ${anim ? '' : 'style="animation:none"'}>${t ? VIEW.table(t) : VIEW[S.v]()}</main><nav>${N.join('')}</nav></div>`;
+  if (anim && !quiet) $$('.num[data-n]').forEach(e => { const t0 = performance.now(), M = +e.dataset.n, st = x => { const p = Math.max(0, Math.min(1, (x - t0) / 650)); e.textContent = num(Math.round(M * (1 - (1 - p) ** 3))); if (p < 1) requestAnimationFrame(st); }; requestAnimationFrame(st); });
+}
+function go(v, chip) { S.v = v; S.q = ''; S.chip = chip || ''; S.n = 40; delete S.x.history; delete S.x.accessLog; delete S.x.devices; draw(true); scrollTo(0, 0); }
+
+// ---------- messages and panels ----------
+function toast(m, undo) {
+  $$('.toast').forEach(e => e.remove());
+  const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'alert');
+  t.innerHTML = `<span>${esc(m)}</span>${undo ? `<button>${T('Undo')}</button><i></i>` : ''}`; document.body.append(t);
+  if (undo) $('button', t).onclick = () => { t.remove(); undo(); };
+  setTimeout(() => t.remove(), undo ? 5000 : Math.max(3200, m.length * 60));
+}
+function done(t, s) { const d = document.createElement('div'); d.className = 'done'; d.setAttribute('role', 'alert'); d.innerHTML = `<div><svg viewBox="0 0 58 58"><circle cx="29" cy="29" r="26"/><path d="M17 30l8 8 16-17"/></svg><h3>${esc(t)}</h3><p class="mu">${esc(s || '')}</p></div>`; document.body.append(d); d.onclick = () => d.remove(); setTimeout(() => d.remove(), 1700); }
+function close() { const o = $('.ov'); if (o) o.remove(); document.body.style.overflow = ''; }
+function sheet(h) {
+  close();
+  const o = document.createElement('div'); o.className = 'ov';
+  o.innerHTML = `<form class="sh" role="dialog" aria-modal="true" tabindex="-1" novalidate><div class="grab"></div>${h}</form>`; document.body.append(o); document.body.style.overflow = 'hidden';
+  const s = $('.sh', o), g = $('.grab', o); let y = null, dirty = false;
+  s.addEventListener('input', () => { dirty = true; });
+  o.onclick = e => { if (e.target.closest('[data-no]') || (e.target === o && !dirty)) close(); }; // a half-filled form is not lost by a tap beside it
+  g.onpointerdown = e => { if (innerWidth >= 960) return; y = e.clientY; g.setPointerCapture(e.pointerId); s.style.transition = 'none'; };
+  g.onpointermove = e => { if (y !== null) s.style.transform = `translateY(${Math.max(0, e.clientY - y)}px)`; };
+  g.onpointerup = g.onpointercancel = e => { if (y === null) return; s.style.transition = ''; if (e.clientY - y > 90) close(); else s.style.transform = ''; y = null; };
+  s.onsubmit = e => e.preventDefault(); s.focus({ preventScroll: true });
+  return s;
+}
+addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+function bad(box, msg, form) { const f = form || box.closest('form'); $('.err', f).textContent = msg; if (!box) return; box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake'); box.scrollIntoView({ block: 'center', behavior: quiet ? 'auto' : 'smooth' }); box.oninput = () => { box.classList.remove('shake'); $('.err', f).textContent = ''; }; }
+async function busy(b, fn) { if (b.disabled) return; const h = b.innerHTML, w = b.offsetWidth; b.style.minWidth = w + 'px'; b.disabled = true; b.innerHTML = '<span class="spin"></span>'; try { return await fn(); } finally { b.disabled = false; b.innerHTML = h; } }
+// sends a change; on success closes the panel and shows the tick, on failure keeps the form and shows why
+async function send(form, fn, arg, title, sub) {
+  $('.err', form).textContent = '';
+  await busy($('.go[type=submit],.go:not([type])', form) || $('.go', form), async () => {
+    try { take(await run(fn, arg)); close(); draw(); done(title, sub); }
+    catch (e) { if (e.code) return gate(e); $('.err', form).textContent = e.message; $('.err', form).scrollIntoView({ block: 'nearest' }); run('load').then(d => { take(d); draw(); }).catch(() => {}); }
+  });
+}
+
+// ---------- form fields ----------
+function field(t, f, v) {
+  v = v === undefined ? '' : v;
+  const l = esc(f.name) + (f.req ? '' : ` <span class="mu" style="font-weight:400">${T('optional')}</span>`);
+  if (f.type === 'Reference') return `<div data-f="${esc(f.key)}"><div class="lb"><span>${l}</span></div><div data-pick="${esc(f.key)}"></div></div>`;
+  let i;
+  if (f.type === 'Choice') { const o = v !== '' && !f.opts.includes(String(v)) ? [String(v), ...f.opts] : f.opts; i = `<select name="${esc(f.key)}"><option value="">${T('Choose')}</option>${o.map(x => `<option value="${esc(x)}" ${x === String(v) ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select>`; }
+  else if (f.type === 'Long text') i = `<textarea name="${esc(f.key)}" maxlength="5000">${esc(v)}</textarea>`;
+  else i = `<input name="${esc(f.key)}" value="${esc(v)}" ${f.type === 'Number' ? 'type="number" step="any" inputmode="decimal"' : f.type === 'Date' ? 'type="date"' : 'maxlength="300"'}>`;
+  return `<label data-f="${esc(f.key)}"><span>${l}</span>${i}</label>`;
+}
+// search-as-you-type chooser, made for lists with thousands of records
+function picker(box, o) {
+  const t = tab(o.t), sel = o.sel ? [...o.sel] : [];
+  box.innerHTML = `<div class="sel"></div><div class="find"><input type="search" placeholder="${T('Search {0}', t.name)}" aria-label="${T('Search {0}', t.name)}" autocomplete="off"><div class="pick"></div></div>`;
+  const inp = $('input', box), all = recs(t.key).sort((a, b) => name(t, a).localeCompare(name(t, b)));
+  const show = () => {
+    const q = inp.value.trim().toLowerCase(), a = all.filter(r => find(t, r, q)), full = !o.multi && sel.length;
+    $('.sel', box).innerHTML = sel.map(c => `<button type="button" data-un="${esc(c)}" aria-label="${T('Remove {0}', name(t, rec(t.key, c) || { code: c }))}">${esc(name(t, rec(t.key, c) || { code: c }))} &times;</button>`).join('');
+    $('.find', box).style.display = full ? 'none' : '';
+    $('.pick', box).innerHTML = a.slice(0, 30).map(r => { const off = o.off && o.off(r), on = sel.includes(r.code); return `<button type="button" class="row ${on ? 'on' : ''}" data-p="${esc(r.code)}" ${off && !on ? 'disabled' : ''} aria-pressed="${on}"><div>${on ? '&#10003; ' : ''}${esc(name(t, r))} <span class="mu">${esc(r.code)}</span></div>${o.note ? `<span class="mu">${esc(o.note(r))}</span>` : ''}</button>`; }).join('') + (a.length > 30 ? `<p class="mu" style="padding:10px 0">${T('Type to see more of {0} results', num(a.length))}</p>` : '') || `<p class="mu" style="padding:12px 0">${T('Nothing found')}</p>`;
+  };
+  inp.oninput = show; inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); const b = $('.pick button:not(:disabled)', box); if (b) b.click(); } };
+  box.addEventListener('click', e => {
+    const p = e.target.closest('[data-p]'), u = e.target.closest('[data-un]'); if (!p && !u) return;
+    const c = p ? p.dataset.p : u.dataset.un, i = sel.indexOf(c);
+    if (i >= 0) sel.splice(i, 1); else if (o.multi && o.max && sel.length >= o.max) return bad(box.closest('[data-f]') || box, tr('Up to {0} at a time', o.max)); else sel.push(c);
+    if (p && !o.multi) inp.value = '';
+    show(); box.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  show(); box.get = () => sel;
+}
+const wire = (s, t, r) => $$('[data-pick]', s).forEach(b => { const f = fld(t, b.dataset.pick); picker(b, { t: f.ref, sel: r && r[f.key] ? [String(r[f.key])] : [] }); });
+function collect(s, fields) { // returns null after pointing at the first problem
+  const v = {};
+  for (const f of fields) {
+    const box = $(`[data-f="${CSS.escape(f.key)}"]`, s); if (!box) continue;
+    const p = $('[data-pick]', box), i = $('input,select,textarea', box); v[f.key] = p ? p.get()[0] || '' : i.value.trim();
+    if (!p && i.validity && i.validity.badInput) { bad(box, tr(f.type === 'Date' ? '{0} must be a valid date' : '{0} must be a number', f.name)); return null; }
+    if (f.req && v[f.key] === '') { bad(box, tr('{0} is required', f.name)); return null; }
+  }
+  return v;
+}
+const buttons = (l, x) => `<p class="err" aria-live="polite"></p><div class="two"><button type="button" class="alt" data-no>${T('Cancel')}</button><button type="submit" class="go ${x || ''}">${esc(l)}</button></div>`;
+
+function editForm(t, r) {
+  const c = F(), shut = r && isFlow(t.key) ? [c.item, c.person, c.back, c.paid, ...(openL(r) ? [] : [c.due])] : [], fs = t.fields.filter(f => f.type !== 'Automatic' && !shut.includes(f.key));
+  const s = sheet(`<h2>${r ? T('Edit') : T('Add to {0}', t.name)}</h2>${r ? '' : `<label data-f="code"><span>${T('Code')} <span class="mu" style="font-weight:400">${T('leave empty to number it automatically')}</span></span><input name="code" maxlength="30" autocomplete="off"></label>`}${fs.map(f => field(t, f, r ? r[f.key] : c && c.items === t.key && f.key === c.qty ? 1 : '')).join('')}${buttons(tr('Save'))}`);
+  if (!r) { const code = $('[data-f=code]', s); s.insertBefore(code, $('.err', s)); }
+  wire(s, t, r);
+  s.onsubmit = e => { e.preventDefault(); const v = collect(s, fs); if (!v) return; if (!r) v.code = $('[name=code]', s).value.trim(); send(s, 'save', { t: t.key, code: r && r.code, v: r && r._v, values: v }, tr('Saved'), v[t.fields[0].key] && t.fields[0].type !== 'Reference' ? v[t.fields[0].key] : t.name); };
+}
+function loanForm(item, person) {
+  const c = F(), t = tab(c.table), max = cfg().maxItems, own = [c.item, c.person, c.from, c.due, c.back, c.paid], extra = t.fields.filter(f => f.type !== 'Automatic' && !own.includes(f.key)), days = cfg().loanDays, now = S.d.today;
+  if (!recs(c.items).length || !recs(c.people).length) return toast(tr('Add at least one record to {0} and {1} first.', tab(c.items).name, tab(c.people).name));
+  const s = sheet(`<h2>${T('New loan')}</h2><div data-f="who"><div class="lb">${esc(fld(t, c.person).name)}</div><div id="pw"></div></div><div data-f="what"><div class="lb"><span>${esc(tab(c.items).name)}${max ? ` <span class="mu" style="font-weight:400">${T('up to {0}', max)}</span>` : ''}</span></div><div id="pi"></div></div><div class="two"><label data-f="from">${esc(fld(t, c.from).name)}<input type="date" id="lf" value="${now}" max="${now}"></label><label data-f="due">${esc(fld(t, c.due).name)}<input type="date" id="ld" value="${addD(now, days)}"></label></div>${extra.map(f => field(t, f)).join('')}<p class="mu">${count(days, 'Due {0} day after the loan date.', 'Due {0} days after the loan date.')} ${cfg().finePerDay ? T('Late fine: {0} per day.', money(cfg().finePerDay)) : ''}</p>${buttons(tr('Save loan'))}`);
+  picker($('#pw'), { t: c.people, sel: person ? [person] : [], note: r => { const n = loans().filter(l => openL(l) && l[c.person] === r.code).length; return n ? tr('{0} on loan', n) : ''; } });
+  picker($('#pi'), { t: c.items, multi: true, max: max || 20, sel: item ? [item] : [], off: r => !r._free, note: r => r._free ? tr('{0} left', num(r._free)) : tr('None left') });
+  wire(s, t); let touched = false;
+  $('#ld').oninput = () => { touched = true; }; $('#lf').onchange = e => { if (!touched && isD(e.target.value)) $('#ld').value = addD(e.target.value, days); };
+  s.onsubmit = e => {
+    e.preventDefault();
+    const w = $('#pw').get()[0], it = $('#pi').get(), fr = $('#lf').value, du = $('#ld').value;
+    if (!w) return bad($('[data-f=who]', s), tr('Choose a value for {0}', fld(t, c.person).name));
+    if (!it.length) return bad($('[data-f=what]', s), tr('Choose at least one from {0}', tab(c.items).name));
+    const has = loans().filter(l => openL(l) && l[c.person] === w).length;
+    if (max && has + it.length > max) return bad($('[data-f=what]', s), tr('{0} already has {1} on loan. The limit is {2}.', name(tab(c.people), rec(c.people, w)), has, max));
+    if (!isD(fr) || fr > now) return bad($('[data-f=from]', s), tr('{0} cannot be in the future', fld(t, c.from).name));
+    if (!isD(du) || du < fr) return bad($('[data-f=due]', s), tr('{0} cannot be before {1}', fld(t, c.due).name, fld(t, c.from).name));
+    const v = collect(s, extra); if (v) send(s, 'flow', { act: 'loan', person: w, items: it, from: fr, due: du, values: v }, tr('Loan saved'), tr('Due {0}', fd(du)));
+  };
+}
+function details(t, r) {
+  const c = F(), ed = S.me.edit, fl = isFlow(t.key), o = fl && openL(r), item = c && c.items === t.key, man = c && c.people === t.key, title = fl ? val(t, fld(t, c.item), r) : name(t, r);
+  const fs = t.fields.filter(f => val(t, f, r) !== '' && !(fl && f.key === c.fine && !r[c.fine])), about = fl ? [] : c && (item || man) ? loans().filter(l => l[item ? c.item : c.person] === r.code).sort((a, b) => openL(b) - openL(a) || (a[c.from] < b[c.from] ? 1 : -1)).slice(0, 5) : [];
+  const s = sheet(`<div style="display:flex;gap:14px;align-items:center">${cover(fl ? tab(c.items) : t, fl ? rec(c.items, r[c.item]) || { code: r[c.item] } : r)}<div><h2>${esc(title)}</h2><p class="mu">${esc(r.code)}</p></div></div><dl class="kv sum">${fs.map(f => `<dt>${esc(f.name)}</dt><dd>${esc(val(t, f, r))}</dd>`).join('')}${item ? `<dt>${T('Available')}</dt><dd>${T('{0} of {1}', num(r._free || 0), num(r[c.qty] || 0))}</dd>` : ''}${o && r._late ? `<dt>${T('Days late')}</dt><dd>${r._late}</dd>` : ''}</dl>
+  ${ed && o ? `<div class="two"><label data-f="on">${T('Returned on')}<input type="date" id="on" value="${S.d.today}" min="${esc(r[c.from])}" max="${S.d.today}"></label><div class="sum"><span class="mu">${T('Fine')}</span><br><b id="fn"></b></div></div><label class="chk" id="pp"><input type="checkbox" id="pd">${T('Fine paid now')}</label><button type="submit" class="go">${T('Return')}</button>` : ''}
+  ${ed && fl && !o ? `<div class="two"><button type="button" class="alt" data-do="undo">${T('Undo return')}</button>${r[c.fine] ? `<button type="button" class="go" data-do="paid">${r[c.paid] === 'Yes' ? T('Mark as not paid') : T('Fine paid')}</button>` : ''}</div>` : ''}
+  ${ed && (item || man) ? `<button type="button" class="go" data-do="lend">${ic('loan')}${T('New loan')}</button>` : ''}
+  <p class="err" aria-live="polite"></p>${ed ? `<div class="two"><button type="button" class="alt red" data-do="del">${T('Delete')}</button><button type="button" class="alt" data-do="edit">${T('Edit')}</button></div>` : ''}<button type="button" class="alt" data-no>${T('Close')}</button>
+  ${about.length ? `<div><h3 style="margin:6px 0">${T('Latest loans')}</h3>${about.map(l => `<div class="row"><div><b>${esc(val(tab(c.table), fld(tab(c.table), item ? c.person : c.item), l))}</b><span class="mu">${esc(fd(l[c.from]))} - ${openL(l) ? T('due {0}', fd(l[c.due])) : T('returned {0}', fd(l[c.back]))}</span></div>${openL(l) ? `<span class="tag ${l._late ? 'x' : ''}">${T(l._late ? 'Overdue' : 'Borrowed')}</span>` : ''}</div>`).join('')}</div>` : ''}`);
+  if (ed && o) { const calc = () => { const v = $('#on').value, n = isD(v) ? Math.max(0, dno(v) - dno(r[c.due])) * cfg().finePerDay : 0; $('#fn').textContent = n ? money(n) : tr('No fine'); $('#pp').style.display = n ? '' : 'none'; return n; }; calc(); $('#on').oninput = calc; s.onsubmit = e => { e.preventDefault(); const v = $('#on').value; if (!isD(v) || v > S.d.today) return bad($('[data-f=on]', s), tr('{0} cannot be in the future', tr('Returned on'))); if (v < r[c.from]) return bad($('[data-f=on]', s), tr('{0} cannot be before {1}', tr('Returned on'), fld(t, c.from).name)); const n = calc(); send(s, 'flow', { act: 'back', code: r.code, v: r._v, on: v, paid: $('#pd').checked }, tr('Returned'), n ? tr('Fine: {0}', money(n)) : tr('On time, no fine')); }; }
+  s.addEventListener('click', e => {
+    const b = e.target.closest('[data-do]'); if (!b) return; const a = b.dataset.do;
+    if (a === 'edit') return editForm(t, r); if (a === 'del') return del(t, r); if (a === 'lend') return item && !r._free ? ($('.err', s).textContent = tr('No copies left: {0}', title)) : loanForm(item ? r.code : '', man ? r.code : '');
+    busy(b, async () => { try { take(await run('flow', { act: a, code: r.code, v: r._v, paid: r[c.paid] !== 'Yes' })); close(); draw(); done(tr('Saved'), title); } catch (x) { if (x.code) return gate(x); $('.err', s).textContent = x.message; } });
+  });
+}
+// the record disappears at once, but is really deleted only after 5 seconds without Undo
+function del(t, r) {
+  const used = []; S.d.tables.forEach(x => x.fields.forEach(f => { if (f.type === 'Reference' && f.ref === t.key) { const n = recs(x.key).filter(y => String(y[f.key]) === r.code).length; if (n) used.push(n + ' ' + x.name); } }));
+  if (used.length) return void ($('.sh .err').textContent = tr('{0} cannot be deleted because it is used in: {1}', name(t, r), used.join(', ')));
+  const k = t.key + '|' + r.code; S.hide[k] = 1; close(); draw();
+  const tm = setTimeout(async () => { try { take(await run('remove', { t: t.key, code: r.code, v: r._v })); } catch (e) { toast(e.message); if (e.code) { delete S.hide[k]; return gate(e); } } delete S.hide[k]; if (!$('#q') || document.activeElement !== $('#q')) draw(); }, 5000);
+  toast(tr('Deleted: {0}', isFlow(t.key) ? r.code : name(t, r)), () => { clearTimeout(tm); delete S.hide[k]; draw(); });
+}
+function devSheet(d) {
+  if (d.me) return toast(tr('You cannot change the device you are using now. Use another master device.'));
+  const b = (l, o, x) => `<button type="button" class="${x || 'alt'}" data-o='${JSON.stringify(o)}'>${T(l)}</button>`, wait = d.wait || d.blocked;
+  const s = sheet(`<h2>${esc(d.name)}</h2><p class="mu">${esc(d.kind)}<br>${T('First seen {0}', d.first.slice(0, 16))}<br>${T('Opened {0} times', d.opens)}</p>${wait ? b(d.wait ? 'Approve' : 'Unblock', { block: false }, 'go') : ''}${wait || d.master ? '' : d.edit ? b('Allow viewing only', { edit: false }) : b('Allow editing', { edit: true }, 'go')}${wait ? '' : d.master ? b('Remove master role', { master: false }) : b('Make master', { master: true })}${d.blocked ? '' : b('Block', { block: true }, 'alt red')}<p class="err" aria-live="polite"></p><button type="button" class="alt" data-no>${T('Close')}</button>`);
+  s.addEventListener('click', e => { const x = e.target.closest('[data-o]'); if (x) busy(x, async () => { try { S.x.devices = await run('setDevice', Object.assign({ h: d.h }, JSON.parse(x.dataset.o))); S.d.waiting = S.x.devices.filter(y => y.wait).length; close(); draw(); done(tr('Saved'), d.name); } catch (er) { $('.err', s).textContent = er.message; } }); });
+}
+function ask(title, text, label, fn, danger) { const s = sheet(`<h2>${esc(title)}</h2><p>${esc(text)}</p>${buttons(label, danger ? 'red-go' : '')}`); s.onsubmit = e => { e.preventDefault(); fn(s); }; }
+
+// ---------- opening ----------
+function introView() { app.className = ''; app.innerHTML = `<div class="intro">${pic.intro()}<h1>${esc(BOOT.name)}</h1><p>${esc(BOOT.business || tr(BOOT.tagline))}</p><div class="wait" role="progressbar" aria-label="${T('Loading')}"></div></div>`; S.intro = new Promise(r => setTimeout(r, quiet ? 300 : 2300)); }
+function regView() {
+  close(); app.className = '';
+  app.innerHTML = `<div class="reg">${pic.scene()}<form class="pane" novalidate><h1>${T('Welcome')}</h1><p class="mu">${T('Name this device to get started. The first device becomes the master.')}</p><label data-f="n">${T('Device name')}<input id="dev" maxlength="30" placeholder="${T('For example: Front desk phone')}" autocomplete="off"></label><p class="err" aria-live="polite"></p><button class="go">${T('Register device')}</button></form></div>`;
+  $('form').onsubmit = async e => { e.preventDefault(); const n = $('#dev').value.trim(); if (!n) return bad($('[data-f=n]'), tr('{0} is required', tr('Device name'))); await busy($('.go'), async () => { try { await run('register', n); S.v = 'home'; await load(true); } catch (x) { bad($('[data-f=n]'), x.message); } }); };
+}
+
+// ---------- taps ----------
+app.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || !S.d) return; const d = b.dataset;
+  if (d.v) return go(d.v, d.c);
+  if (d.r) { const [k, c] = [d.r.slice(0, d.r.indexOf('|')), d.r.slice(d.r.indexOf('|') + 1)], r = rec(k, c); return r && details(tab(k), r); }
+  if (d.chip !== undefined) { S.chip = d.chip; S.n = 40; return draw(); }
+  if (d.dev) return devSheet(S.x.devices.find(x => x.h === d.dev));
+  const A = {
+    more: () => { S.n += 80; draw(); }, reload: () => { delete S.x.history; delete S.x.devices; delete S.x.accessLog; busy(b, () => load()); }, dark: () => { dark = !dark; store.set('sat_dark', dark ? '1' : '0'); theme(cfg().theme); draw(); },
+    fab: () => F() ? loanForm() : editForm(S.v.startsWith('t:') ? tab(S.v.slice(2)) : S.d.tables[0]), add: () => isFlow(d.k) ? loanForm() : editForm(tab(d.k)),
+    sample: () => busy(b, async () => { try { take(await run('sampleLoad')); draw(true); done(tr('Sample data loaded'), tr('Remove it later in Settings.')); } catch (x) { toast(x.message); } }),
+    unsample: () => ask(tr('Remove sample data?'), tr('Only the sample records are removed. This cannot be undone.'), tr('Remove'), s => send(s, 'sampleRemove', {}, tr('Sample data removed'))),
+    apply: () => busy(b, async () => { $('#aerr').textContent = ''; try { const r = await run('applySchema'); take(r); draw(); done(tr('Applied'), r.applied.length ? count(r.applied.length, '{0} change', '{0} changes') : tr('Everything was already up to date')); } catch (x) { $('#aerr').textContent = x.message; } }),
+    rename: () => { const s = sheet(`<h2>${T('Rename this device')}</h2><label data-f="n">${T('Device name')}<input id="dn" maxlength="30" value="${esc(S.me.name)}"></label>${buttons(tr('Save'))}`); s.onsubmit = ev => { ev.preventDefault(); busy($('.go', s), async () => { try { await run('register', $('#dn').value); close(); draw(); done(tr('Saved'), S.me.name); } catch (x) { bad($('[data-f=n]', s), x.message); } }); }; }
+  };
+  if (d.a && A[d.a]) A[d.a]();
+});
+app.addEventListener('input', e => { if (e.target.id === 'q') { S.q = e.target.value; S.n = 40; $('#list').innerHTML = listHtml(tab(S.v.slice(2))); } });
+app.addEventListener('change', e => { if (e.target.id === 'rk') $('#rml').style.display = e.target.value === 'y' ? 'none' : ''; if (e.target.id === 'ay') $('#aout').innerHTML = ''; });
+app.addEventListener('submit', async e => {
+  const f = e.target; if (!['rep', 'setf', 'arc'].includes(f.id)) return; e.preventDefault();
+  const er = $('.err', f); er.textContent = '';
+  if (f.id === 'rep') return busy($('.go', f), async () => {
+    try {
+      $('#rout').innerHTML = '';
+      const r = await run('report', { period: $('#ry').value + ($('#rk').value === 'm' ? '-' + $('#rm').value : '') }), u = URL.createObjectURL(new Blob([Uint8Array.from(atob(r.b64), c => c.charCodeAt(0))], { type: 'application/pdf' }));
+      $('#rout').innerHTML = `<div class="sum" style="display:grid;gap:10px"><b>${esc(r.name)}</b><div class="two"><a class="go" download="${esc(r.name)}" href="${u}">${T('Download')}</a><a class="alt" target="_blank" rel="noopener" href="${esc(r.url)}">${T('Open in Drive')}</a></div><p class="mu">${T('Saved in the Google Drive of the owner. Only the owner can open it there.')}</p></div>`;
+    } catch (x) { er.textContent = x.message; }
+  });
+  if (f.id === 'setf') return busy($('.go', f), async () => { const v = {}; $$('[name]', f).forEach(i => { v[i.name] = i.value; }); try { take(await run('saveSettings', { values: v })); draw(); done(tr('Settings saved')); } catch (x) { er.textContent = x.message; } });
+  const y = +$('#ay').value;
+  busy($('.go', f), async () => {
+    try {
+      const r = await run('archivePreview', { year: y }), n = r.tables.reduce((s, x) => s + x.n, 0);
+      $('#aout').innerHTML = `<div class="sum">${r.tables.map(x => `<b>${esc(x.name)}</b><p>${T('{0} will be archived, {1} stay', num(x.n), num(x.keep))}</p>`).join('')}</div>${n ? `<label>${T('Type {0} to confirm', 'ARCHIVE ' + y)}<input id="ac" autocomplete="off"></label><p class="err" id="ae"></p><button type="button" class="go" id="ago">${T('Archive {0}', y)}</button>` : `<p>${T('There is nothing to archive for {0}', y)}</p>`}`;
+      if (n) $('#ago').onclick = ev => busy(ev.target, async () => { try { const z = await run('archiveRun', { year: y, confirm: $('#ac').value }); take(z.load); $('#aout').innerHTML = `<div class="sum" style="display:grid;gap:10px"><b>${T('{0} records archived', num(z.n))}</b><a class="alt" target="_blank" rel="noopener" href="${esc(z.copy)}">${T('Open the copy')}</a><a class="alt" target="_blank" rel="noopener" href="${esc(z.report)}">${T('Open the report')}</a></div>`; } catch (x) { $('#ae').textContent = x.message; } });
+    } catch (x) { er.textContent = x.message; }
+  });
+});
+theme(BOOT.theme); introView(); load(true);
+</script></body></html>

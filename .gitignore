@@ -1,0 +1,7 @@
+# Version 1.0 - local files that must never be uploaded
+.clasp.json
+.clasprc.json
+node_modules/
+
+# built by tests/preview.js
+tests/preview.html
