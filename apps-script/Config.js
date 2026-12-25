@@ -1,4 +1,4 @@
-/** Version 1.1.1 - Config: the only file you may want to edit, plus setup() and the web page.
+/** Version 1.1.2 - Config: the only file you may want to edit, plus setup() and the web page.
  *
  *  FIRST STEP: change the values below if you like, save, then run setup() from the Apps Script editor.
  *  setup() creates a NEW spreadsheet in your own Google Drive and remembers its ID in Script Properties.
@@ -15,7 +15,7 @@ const CONFIG = {
     EMAIL: ''
   }
 };
-const VERSION = '1.1.1';
+const VERSION = '1.1.2';
 
 // ---------- Script Properties ----------
 function prop_(k) { return PropertiesService.getScriptProperties().getProperty(k); }

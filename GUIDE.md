@@ -1,4 +1,4 @@
-# Installation Guide (Version 1.1.1)
+# Installation Guide (Version 1.1.2)
 
 This guide is for everyone. No coding needed. Use a **computer** with Chrome for the installation. Afterwards the app works on any phone.
 
@@ -57,7 +57,7 @@ A new spreadsheet called **Library** is now in your Google Drive.
 1. Click **Deploy** at the top right, then **New deployment**.
 2. Click the gear icon beside **Select type** and choose **Web app**.
 3. Fill in:
-   - **Description:** `Version 1.1.1`
+   - **Description:** `Version 1.1.2`
    - **Execute as:** **Me**
    - **Who has access:** **Anyone**
 4. Click **Deploy** and copy the **Web app URL** that ends with `/exec`. **This link is your app.**

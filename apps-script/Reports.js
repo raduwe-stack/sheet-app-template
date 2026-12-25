@@ -1,4 +1,4 @@
-/** Version 1.1.1 - Reports: A4 PDF reports, yearly archive and daily backup. */
+/** Version 1.1.2 - Reports: A4 PDF reports, yearly archive and daily backup. */
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const PDF_COLOR = { Terracotta: ['#96452A', '#E9B667', '#FCF3EC'], Walnut: ['#50311F', '#E5B45C', '#F8F1E5'], Ink: ['#26231F', '#F2C838', '#F7F5EF'] };
 

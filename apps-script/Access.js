@@ -1,4 +1,4 @@
-/** Version 1.1.1 - Access: which devices may open the app, without passwords or tokens.
+/** Version 1.1.2 - Access: which devices may open the app, without passwords or tokens.
  *  - Everyone who opens the link registers the device (browser) with a unique name.
  *  - The FIRST device becomes the MASTER. New devices wait for approval, or can only view (Settings: New devices).
  *  - The Devices tab can also be edited by hand: Role MASTER/USER, Can edit YES/NO, Status ACTIVE/WAITING/BLOCKED.

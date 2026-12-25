@@ -1,4 +1,4 @@
-/** Version 1.1.1 - Core: schema (Settings, Tables, Fields tabs), records, history. The same for every package. */
+/** Version 1.1.2 - Core: schema (Settings, Tables, Fields tabs), records, history. The same for every package. */
 
 // ---------- API ----------
 // who may call what: view = every approved device, edit = devices allowed to edit, master = master devices only

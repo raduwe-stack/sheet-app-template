@@ -1,4 +1,4 @@
-// Version 1.1.1 - collects every text used by the app into apps-script/Text.js (existing translations are kept)
+// Version 1.1.2 - collects every text used by the app into apps-script/Text.js (existing translations are kept)
 const fs = require('fs'), path = require('path'), dir = path.join(__dirname, '../apps-script');
 const src = f => fs.readFileSync(path.join(dir, f), 'utf8'), keys = new Set();
 const files = fs.readdirSync(dir).filter(f => /\.(js|html)$/.test(f) && f !== 'Text.js');

@@ -1,4 +1,4 @@
-/** Version 1.1.1 - Text: every text of the app in one place.
+/** Version 1.1.2 - Text: every text of the app in one place.
  *  To translate the app, change only the part AFTER the colon. Keep {0}, {1}, ... where they are.
  */
 function tr(k) {
